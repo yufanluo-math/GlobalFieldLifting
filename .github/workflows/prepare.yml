@@ -1,0 +1,173 @@
+name: Prepare lifting sources
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/prepare.yml']
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Port pinned sources
+        shell: python
+        run: |
+          from pathlib import Path as P
+          import re,json,hashlib,tarfile,urllib.request,tempfile,shutil
+          rev='56a005855ea17e0b0958f73ec801ae140b0a1679'
+          source='9a09724d0933893b73dca891d75b1e9967994fde'
+          def get(path):
+              return urllib.request.urlopen('https://raw.githubusercontent.com/'+path,timeout=90).read()
+          def write(path,text):
+              p=P(path)
+              p.parent.mkdir(exist_ok=True,parents=True)
+              p.write_text(text.rstrip()+'\n')
+          assert not P('lakefile.toml').exists()
+          work=tempfile.TemporaryDirectory()
+          tmp=P(work.name)
+          for label,digest in [('FunctionFields','b4114709bb9b0c5cad3e6de3fe1662370452cd19d1d878e524c904980e4a5c3e'),('NumberFields','f92bbd212dd61cea6acc408a68af1002d5310d41d6648f24a6448e66be9924d8')]:
+              arc=tmp/(label+'.tar.xz')
+              arc.write_bytes(get('yufanluo-math/yufanluo-math.github.io/'+source+'/files/global-field-lifting/'+arc.name))
+              assert hashlib.sha256(arc.read_bytes()).hexdigest()==digest
+              with tarfile.open(arc) as t:t.extractall(tmp/label,filter='data')
+              root=next((tmp/label).glob('*/manifest.json')).parent
+              manifest=json.loads((root/'manifest.json').read_text())
+              for name,m in manifest.items():
+                  assert m['file']==name.replace('.','/')+'.lean'
+                  assert hashlib.sha256((root/'src'/m['file']).read_bytes()).hexdigest()==m['sha256']
+              print(label,len(manifest),'modules checked')
+              if label=='NumberFields':
+                  assert sum(m['mode']=='generator' for m in manifest.values())==15
+                  continue
+              shutil.copytree(root/'src','Proof')
+              for file in ['NOTICE','LICENSE','manifest.json','LITERATURE.md','GUIDE.md']:
+                  shutil.copy(root/file,'Proof')
+              modules=sorted(manifest)
+              for name,m in manifest.items():
+                  p=P('Proof')/m['file']
+                  s=p.read_text()
+                  if re.search(r'(?m)^module\s*$',s):continue
+                  s=re.sub(r'(?m)^import ', 'public import ',s)
+                  end=list(re.finditer(r'(?m)^public import [^\n]*',s))[-1].end()
+                  opts={}
+                  if m['mode']=='upstream':opts.update(autoImplicit='false',relaxedAutoImplicit='false',maxSynthPendingDepth='3',maxHeartbeats='4000000',**{'synthInstance.maxHeartbeats':'400000'})
+                  for o in m.get('options',[]):
+                      k,v=o.removeprefix('-D').split('=',1)
+                      opts[k]=v
+                  header='\n\n@[expose] public section\n'+''.join('set_option '+k+' '+v+'\n' for k,v in opts.items())
+                  write(p,'module\n\n'+s[:end]+header+s[end:])
+              def body(file):return re.sub(r'(?m)^(?:import |#check |#print ).*\n','',(root/file).read_text()).strip()+'\n'
+              common='\n@[expose] public section\n\n'+body('Claim.lean')+'\n'
+              write('Challenge.lean','module\npublic import Mathlib\n'+common+'theorem LiftingClaim.proved : LiftingClaim.functionFieldLifting := by sorry')
+              write('Solution.lean','module\npublic import Mathlib\npublic import Unconditional.CurveMain\n'+common+body('ProveClaim.lean')+'\n#print axioms LiftingClaim.proved')
+          write('lean-toolchain','leanprover/lean4:v4.35.0')
+          write('lakefile.toml','''name = "globalFieldLifting"
+          version = "0.1.0"
+          defaultTargets = ["Solution"]
+          fixedToolchain = true
+
+          [[require]]
+          name = "mathlib"
+          git = "https://github.com/leanprover-community/mathlib4.git"
+          rev = "'''+rev+'''"
+
+          [[lean_lib]]
+          name = "LiftingSources"
+          srcDir = "Proof"
+          roots = '''+json.dumps(sorted(set(k.split('.')[0] for k in modules)))+'''
+          globs = '''+json.dumps(modules)+'''
+
+          [[lean_lib]]
+          name = "Challenge"
+
+          [[lean_lib]]
+          name = "Solution"''')
+          lock=json.loads(get('leanprover-community/mathlib4/'+rev+'/lake-manifest.json'))
+          for dep in lock['packages']:dep['inherited']=True
+          lock['packages'].insert(0,dict(url='https://github.com/leanprover-community/mathlib4.git',type='git',subDir=None,scope='',rev=rev,name='mathlib',manifestFile='lake-manifest.json',inputRev=rev,inherited=False,configFile='lakefile.lean'))
+          lock.update(name='globalFieldLifting',lakeDir='.lake',fixedToolchain=True)
+          write('lake-manifest.json',json.dumps(lock,indent=2))
+          write('comparator.json',json.dumps(dict(challenge_module='Challenge',solution_module='Solution',theorem_names=['LiftingClaim.proved'],definition_names=['LiftingClaim.functionFieldLifting'],permitted_axioms=['propext','Quot.sound','Classical.choice']),indent=2))
+          license=get('yufanluo-math/TamePresentation/e08dd4750badb3be52dcccf4bed78e33c3d5c238/LICENSE').decode()
+          assert license.startswith('Creative Commons Attribution-ShareAlike 4.0 International')
+          write('LICENSE',license)
+          write('.gitignore','.lake/\n*.olean\n*.ilean')
+          write('README.md','''# Lifting mod p Galois representations over global fields
+
+          Yufan Luo · [arXiv:2612.44356](https://arxiv.org/abs/2612.44356) · **Lake port in progress**
+
+          The current Comparator target is Theorem 1.1 for global function fields of characteristic different from p. It asks for a continuous lift over a finite extension of the fraction field of the Witt vectors, with finite ramification. See [the independent statement](Challenge.lean) and [its proof](Solution.lean). The challenge has one intentional placeholder. No registration or successful build is claimed.
+
+          With elan and Git installed, run:
+
+              lake exe cache get
+              lake build
+
+          [Source archives](https://github.com/yufanluo-math/yufanluo-math.github.io/tree/'''+source+'''/files/global-field-lifting) include the separate number field proof (15 source generators, pending Lake integration). The equal-characteristic argument uses an explicit literature hypothesis. Neither is part of this comparison.
+
+          Original contributions © 2026 Yufan Luo, [CC BY-SA 4.0](LICENSE). Third-party material remains under its own terms. See [notices](Proof/NOTICE), [upstream license](Proof/LICENSE) and individual headers. The original [manifest](Proof/manifest.json) records pre-port hashes. The port updates module visibility, options, toolchain and packaging with Codex assistance.''')
+          write('formalization.yaml','''version: "v0.4"
+          project:
+            name: Lifting mod p Galois representations over global fields (cross-characteristic function fields)
+            authors: ["Yufan Luo"]
+            responsible_maintainers: ["Yufan Luo"]
+            license: CC-BY-SA-4.0
+            description: >-
+              A continuous representation over a finite field of characteristic p of the absolute
+              Galois group of a global function field of characteristic different from p admits
+              a characteristic-zero lift with finite ramification after coefficient extension.
+          sources:
+            - title: Lifting mod p Galois representations over global fields
+              authors: ["Yufan Luo"]
+              id: "https://arxiv.org/abs/2612.44356"
+              type: paper
+              location: "Theorem 1.1, cross-characteristic function fields"
+              relationship: formalizes
+              license: CC-BY-SA-4.0
+              author_endorsement: participated
+          classification:
+            arxiv: ["math.NT"]
+            msc2020: ["11F80"]
+          status:
+            scope: Original direct proof for cross-characteristic function fields. The Lake port awaits checking. Counts exclude the isolated challenge.
+            sorry_count: 0
+            sorry_in_definitions: 0
+            axioms: ["propext", "Classical.choice", "Quot.sound"]
+            main_results:
+              - declaration: LiftingClaim.proved
+                file: Solution.lean
+                sorry_count: 0
+                axioms: ["propext", "Classical.choice", "Quot.sound"]
+                comparator_config: comparator.json
+                literature_dependencies: []
+          automation:
+            methods:
+              - method: manual
+                prompting_notes: The author developed the problem and examples.
+              - method: agent
+                framework: OpenAI ChatGPT
+                prompting_notes: Assistance with proof strategies and verification.
+              - method: agent
+                framework: OpenAI Codex
+                tool_setup: Port of the Lean supplement to Lake and Comparator.
+          fidelity:
+            divergences: The target includes rank zero. The number field and equal-characteristic cases are excluded.
+          review:
+            status: self-assessed
+            notes: The new port requires independent checking.
+          alignment:
+            namespace: LiftingClaim
+            statements:
+              - source: "Theorem 1.1, cross-characteristic function fields"
+                lean: LiftingClaim.proved
+                module: Solution
+                note: Uses GlobalProof.FF.theorem_1_1_cross_characteristic.
+          ''')
+      - name: Commit source port
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add Proof Challenge.lean Solution.lean lakefile.toml lake-manifest.json lean-toolchain comparator.json formalization.yaml README.md LICENSE .gitignore
+          git commit -qm 'Port cross-characteristic function field proof and add independent comparator target'
+          git push origin HEAD:main
