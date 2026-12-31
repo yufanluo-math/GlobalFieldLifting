@@ -13,17 +13,17 @@ open scoped BigOperators
 variable {n : ℕ} {m : Fin n → ℕ} {R : Type*} [CommRing R]
 
 /-- Translation by \(k\) places in a Jordan block, truncated at its endpoint. -/
-private def forward (k : ℕ) (i : Index m) : Option (Index m) :=
+def forward (k : ℕ) (i : Index m) : Option (Index m) :=
   if h : i.1.2.val + k < i.1.1.val + 1 then
     some ⟨⟨i.1.1, ⟨i.1.2.val + k, h⟩⟩, i.2⟩
   else none
 
-private def backward (k : ℕ) (i : Index m) : Option (Index m) :=
+def backward (k : ℕ) (i : Index m) : Option (Index m) :=
   if _ : k ≤ i.1.2.val then
     some ⟨⟨i.1.1, ⟨i.1.2.val - k, lt_of_le_of_lt (Nat.sub_le _ _) i.1.2.isLt⟩⟩, i.2⟩
   else none
 
-private theorem forward_eq_some_iff {k : ℕ} {i j : Index m} :
+theorem forward_eq_some_iff {k : ℕ} {i j : Index m} :
     forward k j = some i ↔ backward k i = some j := by
   constructor
   · intro h
@@ -57,7 +57,7 @@ private theorem forward_eq_some_iff {k : ℕ} {i j : Index m} :
 def shiftMatrix (k : ℕ) : Matrix (Index m) (Index m) R :=
   fun i j => if forward k j = some i then 1 else 0
 
-private theorem mul_shiftMatrix (C : Matrix (Index m) (Index m) R) (k : ℕ)
+theorem mul_shiftMatrix (C : Matrix (Index m) (Index m) R) (k : ℕ)
     (i j : Index m) :
     (C * shiftMatrix (R := R) (m := m) k) i j = (forward k j).elim 0 (fun u => C i u) := by
   simp only [Matrix.mul_apply, shiftMatrix]
@@ -71,7 +71,7 @@ private theorem mul_shiftMatrix (C : Matrix (Index m) (Index m) R) (k : ℕ)
       rw [if_neg (Ne.symm hb), mul_zero]
     · simp
 
-private theorem shiftMatrix_mul (C : Matrix (Index m) (Index m) R) (k : ℕ)
+theorem shiftMatrix_mul (C : Matrix (Index m) (Index m) R) (k : ℕ)
     (i j : Index m) :
     (shiftMatrix (R := R) (m := m) k * C) i j = (backward k i).elim 0 (fun u => C u j) := by
   simp only [Matrix.mul_apply, shiftMatrix, forward_eq_some_iff]
@@ -85,7 +85,7 @@ private theorem shiftMatrix_mul (C : Matrix (Index m) (Index m) R) (k : ℕ)
       rw [if_neg (Ne.symm hb), zero_mul]
     · simp
 
-private theorem forward_add (a b : ℕ) (j : Index m) :
+theorem forward_add (a b : ℕ) (j : Index m) :
     forward (a+b) j = (forward b j).bind (forward a) := by
   by_cases hb : j.1.2.val + b < j.1.1.val + 1
   · rw [show forward b j = some ⟨⟨j.1.1, ⟨j.1.2.val + b, hb⟩⟩, j.2⟩ by
@@ -110,7 +110,7 @@ private theorem forward_add (a b : ℕ) (j : Index m) :
     unfold forward
     rw [dif_neg (by omega)]
 
-private theorem shiftMatrix_zero : shiftMatrix (m := m) (R := R) 0 = 1 := by
+theorem shiftMatrix_zero : shiftMatrix (m := m) (R := R) 0 = 1 := by
   ext i j
   have hj : j.1.2.val + 0 < j.1.1.val + 1 := j.1.2.isLt
   simp only [shiftMatrix, forward, dif_pos hj, Option.some.injEq, Matrix.one_apply]
@@ -119,7 +119,7 @@ private theorem shiftMatrix_zero : shiftMatrix (m := m) (R := R) 0 = 1 := by
     rfl]
   simp [eq_comm]
 
-private theorem shiftMatrix_add (a b : ℕ) :
+theorem shiftMatrix_add (a b : ℕ) :
     shiftMatrix (m := m) (R := R) (a+b) = shiftMatrix a * shiftMatrix b := by
   ext i j
   rw [mul_shiftMatrix]
@@ -127,29 +127,29 @@ private theorem shiftMatrix_add (a b : ℕ) :
   rw [forward_add]
   cases forward b j <;> simp
 
-private theorem shiftMatrix_pow (k : ℕ) :
+theorem shiftMatrix_pow (k : ℕ) :
     shiftMatrix (m := m) (R := R) 1 ^ k = shiftMatrix k := by
   induction k with
   | zero => rw [pow_zero, shiftMatrix_zero]
   | succ k ih => rw [pow_succ, ih, shiftMatrix_add]
 
-private theorem shiftPower_commute (C : Matrix (Index m) (Index m) R)
+theorem shiftPower_commute (C : Matrix (Index m) (Index m) R)
     (hC : C * shiftMatrix 1 = shiftMatrix 1 * C) (k : ℕ) :
     C * shiftMatrix k = shiftMatrix k * C := by
   rw [← shiftMatrix_pow]
   exact (show Commute C (shiftMatrix 1) from hC).pow_right k
 
-private theorem forward_from_zero (j : Fin n) (a : Fin (j.val+1)) (v : Fin (m j)) :
+theorem forward_from_zero (j : Fin n) (a : Fin (j.val+1)) (v : Fin (m j)) :
     forward a.val (⟨⟨j, 0⟩, v⟩ : Index m) = some ⟨⟨j, a⟩, v⟩ := by
   have h : (0 : Fin (j.val+1)).val + a.val < j.val + 1 := by simpa only [Fin.val_zero, zero_add] using a.isLt
   simp only [forward, dif_pos h, Option.some.injEq]
   exact Sigma.ext (Sigma.ext rfl (heq_of_eq (Fin.ext (by change (0 : Fin (j.val+1)).val + a.val = a.val; simp)))) (by rfl)
 
-private def coefficients (C : Matrix (Index m) (Index m) R)
+def coefficients (C : Matrix (Index m) (Index m) R)
     (i j : Fin n) (u : Fin (m i)) (v : Fin (m j)) (d : ℕ) : R :=
   if hd : d < i.val+1 then C ⟨⟨i, ⟨d, hd⟩⟩, u⟩ ⟨⟨j, 0⟩, v⟩ else 0
 
-private theorem coefficient_zero_before_annihilator
+theorem coefficient_zero_before_annihilator
     (C : Matrix (Index m) (Index m) R) (hC : C * shiftMatrix 1 = shiftMatrix 1 * C)
     (i j : Fin n) (u : Fin (m i)) (v : Fin (m j)) (d : ℕ)
     (h : j.val + d < i.val) : coefficients C i j u v d = 0 := by
@@ -278,7 +278,7 @@ theorem constantBlockSection_right_inverse
   ext u v
   simp [constantBlock, constantBlockSection, generatorMatrix]
 
-private theorem constantBlockSection_eq_blockDiagonal
+theorem constantBlockSection_eq_blockDiagonal
     (B : ∀ j : Fin n, Matrix (Fin (m j)) (Fin (m j)) R) :
     constantBlockSection B = Matrix.blockDiagonal' (fun a : Degree n => B a.1) := by
   ext row col

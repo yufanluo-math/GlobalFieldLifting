@@ -28,7 +28,8 @@ theorem compactNoetherianLocal_isAdic433 [TopologicalSpace R] [IsTopologicalRing
   refine exists_subset_nhds_of_isCompact' (V := V) ?_ compact (fun n => (compact n).isClosed) ?_
   · intro i j
     exact ⟨max i j, Ideal.pow_le_pow_right (le_max_left i j), Ideal.pow_le_pow_right (le_max_right i j)⟩
-  · intro x hx
+  · rw [mem_nhdsSet_iff_forall]
+    intro x hx
     have hzero : x = 0 := (inferInstance : IsHausdorff (maximalIdeal R) R).haus x fun n => by
       have hn : x ∈ (maximalIdeal R ^ n : Ideal R) := Set.mem_iInter.mp hx n
       simpa only [SModEq.zero, smul_eq_mul, Ideal.mul_top] using hn

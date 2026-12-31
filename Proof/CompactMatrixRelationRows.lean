@@ -60,7 +60,7 @@ variable {I : Type*} [Fintype I] [DecidableEq I]
   [CompactSpace R] [CompactSpace G] [T2Space G] [IsTopologicalGroup G]
   (g : I → G)
 
-private def rectangularProjection (i : I) : Matrix ι (I × ι) R :=
+def rectangularProjection (i : I) : Matrix ι (I × ι) R :=
   Matrix.of fun j s => if s = (i, j) then 1 else 0
 
 local notation "A" => Matrix ι (I × ι) R
@@ -79,7 +79,7 @@ local notation "r" => algebraMap R S
 local notation "V" => Matrix ι Unit S
 local notation "ρS" => MonoidHom.comp (GeneralLinearGroup.map (algebraMap R S)) ρ
 
-private def rectangularEvaluation (x : (I × ι) → S) :
+def rectangularEvaluation (x : (I × ι) → S) :
     Multiplicative A →* Multiplicative V where
   toFun M := Multiplicative.ofAdd (M.toAdd.map r * Matrix.of (fun j _ => x j))
   map_one' := by
@@ -93,7 +93,7 @@ private def rectangularEvaluation (x : (I × ι) → S) :
     rw [Matrix.map_add r (map_add r), Matrix.add_mul]
 
 omit [DecidableEq ι] [IsTopologicalRing R] [DecidableEq I] [CompactSpace R] [T2Space S] in
-private theorem rectangularEvaluation_continuous (x : (I × ι) → S) (hr : Continuous r) :
+theorem rectangularEvaluation_continuous (x : (I × ι) → S) (hr : Continuous r) :
     Continuous (rectangularEvaluation (R := R) x) := by
   have h : Continuous fun M : Multiplicative A => M.toAdd.map r :=
     continuous_matrix fun i j => hr.comp (continuous_toAdd.matrix_elem i j)
@@ -102,7 +102,7 @@ private theorem rectangularEvaluation_continuous (x : (I × ι) → S) (hr : Con
 omit [TopologicalSpace R] [IsTopologicalRing R] [CompactSpace R]
   [TopologicalSpace S] [IsTopologicalRing S] [T2Space S]
   [TopologicalSpace G] [DecidableEq I] [CompactSpace G] [T2Space G] [IsTopologicalGroup G] in
-private theorem rectangularEvaluation_equivariant (x : (I × ι) → S) (s : G) (M : Multiplicative A) :
+theorem rectangularEvaluation_equivariant (x : (I × ι) → S) (s : G) (M : Multiplicative A) :
     rectangularEvaluation x (φ s M) =
       rectangularLeftAction (J := Unit) ρS s (rectangularEvaluation x M) := by
   let u : Matrix (I × ι) Unit S := Matrix.of fun j _ => x j
@@ -112,7 +112,7 @@ private theorem rectangularEvaluation_equivariant (x : (I × ι) → S) (s : G) 
 
 omit [TopologicalSpace R] [IsTopologicalRing R] [CompactSpace R]
   [TopologicalSpace S] [IsTopologicalRing S] [T2Space S] in
-private theorem rectangularEvaluation_projection (x : (I × ι) → S) (i : I) (j : ι) (u : Unit) :
+theorem rectangularEvaluation_projection (x : (I × ι) → S) (i : I) (j : ι) (u : Unit) :
     (rectangularEvaluation (R := R) x (a i)).toAdd j u = x (i, j) := by
   change ∑ k : I × ι, r (if k = (i, j) then 1 else 0) * x k = x (i, j)
   simp only [apply_ite r, map_one, map_zero, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq',

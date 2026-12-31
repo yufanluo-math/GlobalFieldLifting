@@ -31,7 +31,6 @@ instance isGalois_maxCyclotomic : IsGalois ℚ maxCyclotomic := by
     rw [← InfiniteGalois.normal_iff_isGalois, ← ker_character]
     infer_instance
   convert h
-  exact Subsingleton.elim _ _
 
 abbrev cycRestrict : Gal(ℚ̄/ℚ) →* Gal(maxCyclotomic/ℚ) :=
   AlgEquiv.restrictNormalHom maxCyclotomic

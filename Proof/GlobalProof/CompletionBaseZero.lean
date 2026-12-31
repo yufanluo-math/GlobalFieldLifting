@@ -57,7 +57,7 @@ theorem transfer_zero (hd : DenseRange (algebraMap K F)) (B : Ω →ₐ[K] L)
   let δ := ‖algebraMap K L u‖
   have openU : IsOpen {c : ℕ → F | ‖t x c‖ < δ ∧ δ < ‖t (d x) c‖} :=
     (isOpen_lt (tc x).norm continuous_const).inter (isOpen_lt continuous_const (tc (d x)).norm)
-  have mem : P.coeff ∈ {c : ℕ → F | ‖t x c‖ < δ ∧ δ < ‖t (d x) c‖} := by
+  have mem : (fun i => P.coeff i) ∈ {c : ℕ → F | ‖t x c‖ < δ ∧ δ < ‖t (d x) c‖} := by
     change ‖t x P.coeff‖ < δ ∧ δ < ‖t (d x) P.coeff‖
     rw [et,et,hp,norm_zero]
     exact ⟨hu,ub⟩

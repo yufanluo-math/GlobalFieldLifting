@@ -12,6 +12,7 @@ set_option synthInstance.maxHeartbeats 300000
 First prove additivity in the compact cycle directly from the trace,
 then choose two linear retractions of subspaces. -/
 noncomputable section
+attribute [local instance 2000] Submodule.module
 namespace NewProof.Inertia
 open Finset NewProof.Moving
 

@@ -17,6 +17,7 @@ The split exactness assertion at arbitrary exponent follows
 from compact duality by cancelling the last inertia evaluation.
 -/
 noncomputable section
+attribute [local instance 2000] Submodule.module
 namespace NewProof.Moving.Number
 open Inertia Finset
 set_option maxRecDepth 7700

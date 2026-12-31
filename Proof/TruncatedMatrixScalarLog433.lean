@@ -29,12 +29,12 @@ abbrev SquareMatrixModScalars := Mat₂ ⧸ squareMatrixScalars R ι
 def squareMatrixModScalarsMk : Mat₂ →+ SquareMatrixModScalars R ι :=
   QuotientAddGroup.mk' (squareMatrixScalars R ι)
 
-private def squareMatrixAdjoint (g : GL ι (Square R)) : Mat₂ →+ Mat₂ where
+def squareMatrixAdjoint (g : GL ι (Square R)) : Mat₂ →+ Mat₂ where
   toFun A := g.val * A * (g⁻¹).val
   map_zero' := by rw [mul_zero, zero_mul]
   map_add' A B := by rw [mul_add, add_mul]
 
-private theorem squareMatrixAdjoint_preservesScalars (g : GL ι (Square R)) :
+theorem squareMatrixAdjoint_preservesScalars (g : GL ι (Square R)) :
     squareMatrixScalars R ι ≤ (squareMatrixScalars R ι).comap (squareMatrixAdjoint R ι g) := by
   rintro _ ⟨a, rfl⟩
   refine ⟨a, ?_⟩

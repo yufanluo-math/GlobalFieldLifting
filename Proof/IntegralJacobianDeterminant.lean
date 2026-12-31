@@ -33,7 +33,7 @@ private theorem norm_prod_sub_bound_on_unit_ball {α S : Type*} [NormedCommRing 
     have hs j (hj : j ∈ s) : j ∈ insert i s := Finset.mem_insert_of_mem hj
     have hprod : ‖∏ j ∈ s, f j‖ ≤ 1 := by
       exact (Finset.norm_prod_le _ _).trans
-        (Finset.prod_le_one (fun _ _ => norm_nonneg _) (fun j hj => hf j (hs j hj)))
+        (Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) (fun j hj => hf j (hs j hj)))
     have hleft : ‖(f i - g i) * (∏ j ∈ s, f j)‖ ≤ D :=
       (norm_mul_le _ _).trans ((mul_le_mul (hfg i (Finset.mem_insert_self ..)) hprod (norm_nonneg _) hD).trans_eq (mul_one _))
     have hright : ‖g i * ((∏ j ∈ s, f j) - ∏ j ∈ s, g j)‖ ≤ D :=

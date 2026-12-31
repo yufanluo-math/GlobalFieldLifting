@@ -24,7 +24,7 @@ variable {W S B k L G n : Type} [CommRing W] [CommRing S] [CommRing B]
 theorem core_local [IsLocalRing S] {β : G →* GL n L} {ψ : G →* Sˣ}
     (N : FramedArtinCore433 (R := B) rS ψ β) (hs : Function.Surjective rS) :
     IsLocalHom (algebraMap S B) := by
-  apply ((local_hom_TFAE _).out 0 4).mpr
+  apply ((local_hom_TFAE _).out 1 5).mpr
   rw [← N.residueKernel,RingHom.comap_ker,N.residueCoefficient,ker_eq_maximalIdeal rS hs]
 
 omit [TopologicalSpace G] in

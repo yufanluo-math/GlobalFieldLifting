@@ -16,6 +16,7 @@ finiteness of the usual global H¹ suffices for all the Chebotarev
 applications in §5.1, including nonsplit coefficient actions.
 -/
 noncomputable section
+attribute [local instance 2000] Submodule.module
 namespace NewProof.Temporary.PT
 open Inertia Moving
 variable {G P B Γ M : Type} [Group G] [TopologicalSpace G] [Group Γ]

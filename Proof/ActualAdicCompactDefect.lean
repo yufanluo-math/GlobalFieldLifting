@@ -19,7 +19,7 @@ section TraceConjugation
 
 variable {R ι : Type*} [CommRing R] [Fintype ι] [DecidableEq ι]
 
-private def traceZeroConjugate (A : GL ι R) (X : principalTraceZero ι R) : principalTraceZero ι R :=
+def traceZeroConjugate (A : GL ι R) (X : principalTraceZero ι R) : principalTraceZero ι R :=
   ⟨A.val * X.val * (A⁻¹).val, by
     change (A.val * X.val * (A⁻¹).val).trace = 0
     have h : (A⁻¹).val * A.val = 1 := A.inv_val

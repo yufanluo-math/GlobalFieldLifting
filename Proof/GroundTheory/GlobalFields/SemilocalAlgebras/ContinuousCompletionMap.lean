@@ -80,7 +80,7 @@ theorem valued_completionMap (x : v.adicCompletion K) :
     rw [completionMap_algebraMap, IsScalarTower.algebraMap_apply K L (w.adicCompletion L),
       HeightOneSpectrum.algebraMap_adicCompletion, HeightOneSpectrum.algebraMap_adicCompletion]
     simp only [Function.comp_apply, HeightOneSpectrum.valuedAdicCompletion_eq_valuation']
-    rw [he, ← Ideal.ramificationIdx'_eq_ramificationIdx v.asIdeal w.asIdeal v.ne_bot,
+    rw [he,
       HeightOneSpectrum.valuation_liesOver L v w]
     simp only [Algebra.algebraMap_self, RingHom.id_apply]
   have hclosed : IsClosed

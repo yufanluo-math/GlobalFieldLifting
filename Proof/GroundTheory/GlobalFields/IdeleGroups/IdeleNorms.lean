@@ -99,7 +99,7 @@ def ideleModule : IdeleGroup K →* {r : ℝ // 0 < r} where
   toFun x := ⟨infiniteModule x * finiteModule x, mul_pos (infiniteModule_pos x) (finiteModule_pos x)⟩
   map_one' := by
     ext
-    simp [infiniteModule, finiteModule]
+    simp [infiniteModule, finiteModule] <;> apply finprod_eq_one_of_forall_eq_one <;> intro v <;> exact norm_one
   map_mul' x y := by
     ext
     simp only [Positive.val_mul, infiniteModule_mul, finiteModule_mul]

@@ -31,7 +31,7 @@ theorem finite_alg [Finite D] [Finite k] : Finite (Alg D k h) := by
   let V := {f : D →₀ ℕ | Finsupp.degree f < h}
   let : Finite V := Finsupp.finite_of_degree_lt h
   choose lift eq using (Ideal.Quotient.mk_surjective (I := idealOfVars D k ^ h))
-  let f : Alg D k h → V → k := fun x a => coeff a.val (lift x)
+  let f : Alg D k h → V → k := fun x a => (lift x).coeff a.val
   apply Finite.of_injective f
   intro x y he
   apply Eq.trans (eq x).symm
@@ -63,7 +63,7 @@ theorem const_kernel :
     RingHom.ker (constantCoeff : MvPolynomial D k →+* k) = idealOfVars D k := by
   ext x
   rw [RingHom.mem_ker]
-  change coeff 0 x = 0 ↔ _
+  change x.coeff 0 = 0 ↔ _
   rw [← pow_one (idealOfVars D k),mem_pow_idealOfVars_iff']
   simp [Finsupp.degree_eq_zero_iff]
 

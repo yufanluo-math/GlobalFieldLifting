@@ -219,7 +219,7 @@ theorem exists_discreteValuationSubring_of_subring (B : Subring L) [IsNoetherian
       ⟨c * x, LocalSubring.le_ofPrime B p hcx⟩, Subtype.ext rfl⟩
   have hKA := krullAkizuki_of_birational (A := A0) (B := V) hbir
   haveI : IsNoetherianRing V := hKA.1
-  haveI : IsPrincipalIdealRing V := ((IsBezout.TFAE (R := V)).out 0 1).mp hKA.1
+  haveI : IsPrincipalIdealRing V := ((IsBezout.TFAE (R := V)).out 1 2).mp hKA.1
   have hVy0 : y ∈ V := hBV hy
   have hne : IsLocalRing.maximalIdeal V ≠ ⊥ := by
     intro h

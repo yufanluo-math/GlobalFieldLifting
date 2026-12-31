@@ -148,6 +148,7 @@ theorem originalCoefficientOrderContainsWittOfItsOwnResidue433
       Function.Injective g := by
     refine (RingHom.injective_iff_ker_eq_bot g.toRingHom).mpr ?_
     apply Ideal.eq_bot_of_comap_eq_bot (R := ℤ_[p])
+    change Ideal.comap (algebraMap ℤ_[p] A) (RingHom.ker g.toRingHom) = ⊥
     rw [RingHom.comap_ker, show g.toRingHom.comp (algebraMap ℤ_[p] A) = algebraMap ℤ_[p] S from
       RingHom.ext g.commutes, (RingHom.injective_iff_ker_eq_bot (algebraMap ℤ_[p] S)).mp hinj]
   have hwInj := injectiveOfInjectiveBase wMap (by

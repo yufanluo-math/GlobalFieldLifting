@@ -31,7 +31,7 @@ abbrev compactMatrixProjectedKernel := (compactMatrixProjectedLevel red δ J lev
 abbrev compactDetOneCongruence (level : O →+* A) : Subgroup (GL ι O) :=
   (GeneralLinearGroup.map level).ker ⊓ GeneralLinearGroup.det.ker
 
-private def externalCoordinate : X →* GL ι k × X := (1 : X →* GL ι k).prod (MonoidHom.id X)
+def externalCoordinate : X →* GL ι k × X := (1 : X →* GL ι k).prod (MonoidHom.id X)
 
 abbrev compactExternalKernel : Subgroup X := J.comap (externalCoordinate (k := k)) ⊓ external.ker
 
@@ -42,7 +42,7 @@ local notation "U" => compactExternalKernel J external
 variable (small : A →+* k) (hred : red = small.comp level) (hδ : external.ker ≤ δ.ker)
 
 include hred in
-private theorem small_matrix_eq_one (x : GL ι O) (hx : GeneralLinearGroup.map level x = 1) :
+theorem small_matrix_eq_one (x : GL ι O) (hx : GeneralLinearGroup.map level x = 1) :
     GeneralLinearGroup.map red x = 1 := by
   rw [hred, GeneralLinearGroup.map_comp, MonoidHom.comp_apply, hx, map_one]
 

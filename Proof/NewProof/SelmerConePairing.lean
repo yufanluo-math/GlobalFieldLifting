@@ -11,7 +11,7 @@ set_option synthInstance.maxHeartbeats 300000
 /-! Finite duality on the compact cone. -/
 
 noncomputable section
-set_option maxHeartbeats 4000000
+set_option maxHeartbeats 24000000
 namespace NewProof.Selmer
 open ContinuousRingLowDegree ContinuousCompactObstruction NewProof.ConeClass
 

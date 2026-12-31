@@ -46,7 +46,7 @@ theorem theActualWittCyclotomicAlgebraIsADiscreteValuationRing433
     exact root.ne_one oneLess (sub_eq_zero.mp outer)
   have principle : (maximalIdeal A).IsPrincipal := ⟨π z, eq⟩
   have noField : ¬IsField A := fun field => modNonzero (IsLocalRing.isField_iff_maximalIdeal_eq.mp field)
-  exact ⟨((IsDiscreteValuationRing.TFAE A noField).out 4 0).mp principle, eq, residueEquiv⟩
+  exact ⟨((IsDiscreteValuationRing.TFAE A noField).out 5 1).mp principle, eq, residueEquiv⟩
 
 #print axioms theActualWittCyclotomicAlgebraIsADiscreteValuationRing433
 end LiftingAudit

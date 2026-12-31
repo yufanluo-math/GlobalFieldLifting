@@ -59,6 +59,7 @@ theorem measurePreserving_mapComplexCoord (a : ℂ ≃L[ℝ] ℂ)
   rw [selfDualMeasure, Measure.map_smul, hmap, smul_smul, hd, abs_inv, abs_pow, ha,
     ENNReal.ofReal_inv_of_pos (by positivity), ENNReal.ofReal_pow (by norm_num),
     ENNReal.ofReal_ofNat, ENNReal.mul_inv_cancel (by simp) (by simp), one_smul]
+  exact (mapComplexCoord K a).continuous.aemeasurable
 
 def sqrtTwoSMulComplex : ℂ ≃L[ℝ] ℂ :=
   (LinearEquiv.smulOfNeZero ℝ ℂ (√2) (by positivity)).toContinuousLinearEquiv

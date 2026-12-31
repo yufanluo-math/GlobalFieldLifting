@@ -16,7 +16,7 @@ namespace LiftingCharZero.PadicFixedDeterminant
 
 open MvPowerSeries
 
-private instance formalFrobeniusExpChar433 {k σ : Type*} [Field k]
+instance formalFrobeniusExpChar433 {k σ : Type*} [Field k]
     {p : ℕ} [ExpChar k p] : ExpChar (MvPowerSeries σ k) p :=
   expChar_of_injective_ringHom
     (MvPowerSeries.C_injective : Function.Injective
@@ -40,7 +40,7 @@ instance {R : Type*} [CommRing R] {p : ℕ} [ExpChar R p] :
     {p : ℕ} [ExpChar R p] (r : R) :
     frobeniusTargetEquiv433 R p (algebraMap R (FrobeniusTarget433 R p) r) = r ^ p := rfl
 
-private def formalFrobeniusCombination433 {k σ : Type*} [Field k] [Fintype σ]
+def formalFrobeniusCombination433 {k σ : Type*} [Field k] [Fintype σ]
     [DecidableEq σ] {p : ℕ} [ExpChar k p] :
     ((σ → Fin p) → MvPowerSeries σ k) →ₗ[MvPowerSeries σ k]
       FrobeniusTarget433 (MvPowerSeries σ k) p where

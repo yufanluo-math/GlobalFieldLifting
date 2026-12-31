@@ -31,15 +31,15 @@ theorem finiteFieldFrobeniusRing_apply433 (i : D) (x : k) :
   change (frobeniusAlgHom F k ^ i.val) x = _
   simp only [AlgHom.coe_pow, coe_frobeniusAlgHom, pow_iterate]
 
-private def finiteFieldFrobeniusCoord433 (b : Module.Basis B k V)
+def finiteFieldFrobeniusCoord433 (b : Module.Basis B k V)
     (g : k →ₗ[F] V) (j : B) : k →ₗ[F] k :=
   ((b.coord j).restrictScalars F).comp g
 
-private def finiteFieldFrobeniusVectorCoeff433 (b : Module.Basis B k V)
+def finiteFieldFrobeniusVectorCoeff433 (b : Module.Basis B k V)
     (g : k →ₗ[F] V) (i : D) : V :=
   ∑ j, (finiteFieldFrobeniusEndBasis433 F k).repr (finiteFieldFrobeniusCoord433 b g j) i • b j
 
-private theorem finiteFieldFrobeniusVector_eval433 (b : Module.Basis B k V)
+theorem finiteFieldFrobeniusVector_eval433 (b : Module.Basis B k V)
     (g : k →ₗ[F] V) (x : k) :
     g x = ∑ i : D, ((σ i) x) • finiteFieldFrobeniusVectorCoeff433 b g i := by
   calc
@@ -58,7 +58,7 @@ private theorem finiteFieldFrobeniusVector_eval433 (b : Module.Basis B k V)
       rw [Finset.sum_comm]
       simp only [mul_comm]
 
-private def finiteFieldFrobeniusAlongBasis433 (a : Module.Basis A k U) (f : U →ₗ[F] V)
+def finiteFieldFrobeniusAlongBasis433 (a : Module.Basis A k U) (f : U →ₗ[F] V)
     (j : A) : k →ₗ[F] V :=
   f.comp ((LinearMap.toSpanSingleton k U (a j)).restrictScalars F)
 

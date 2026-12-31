@@ -93,7 +93,6 @@ instance : IsAddTorsionFree ℤ̂ where
     intro n hn x y _ h
     rw [← sub_eq_zero]
     apply eq_zero_of_nsmul_eq_zero hn
-    simp only at h
     rw [nsmul_sub, h, sub_self]
 
 theorem index_multiples (n : ℕ+) : (multiples n).index = n := by

@@ -76,8 +76,8 @@ section Valuation
 
 noncomputable def normalizedValuation : Valuation K ℤᵐ⁰ :=
   (valuation K).map
-    (IsNonarchimedeanLocalField.valueGroupWithZeroIsoInt K).toMulEquiv.toMonoidWithZeroHom
-    (IsNonarchimedeanLocalField.valueGroupWithZeroIsoInt K).toOrderIso.monotone
+    { (IsNonarchimedeanLocalField.valueGroupWithZeroIsoInt K).toMulEquiv.toMonoidWithZeroHom with
+      monotone' := (IsNonarchimedeanLocalField.valueGroupWithZeroIsoInt K).toOrderIso.monotone }
 
 variable {K}
 

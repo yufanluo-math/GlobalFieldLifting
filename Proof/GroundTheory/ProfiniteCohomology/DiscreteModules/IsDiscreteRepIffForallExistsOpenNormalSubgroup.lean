@@ -54,7 +54,7 @@ theorem coe_stabilizer_apply (g : G) (a : V) :
 
 theorem stabilizer_eq_top_of_isTrivial [ρ.IsTrivial] (a : V) : stabilizer ρ a = ⊤ := by
   ext g
-  simp
+  simp [Representation.isTrivial_apply]
 
 end Stabilizer
 

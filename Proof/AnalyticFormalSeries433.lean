@@ -92,7 +92,7 @@ private theorem norm_homogeneousAnalyticSeries_le_one (f : MvPowerSeries σ K)
   rw [ContinuousMultilinearMap.compContinuousLinearMap_apply,
     ContinuousMultilinearMap.mkPiRing_apply, smul_eq_mul, norm_mul]
   simp only [ContinuousLinearMap.proj_apply, norm_prod]
-  exact (mul_le_mul (Finset.prod_le_prod (fun _ _ => norm_nonneg _) (fun i _ =>
+  exact (mul_le_mul (Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) (fun i _ =>
     norm_le_pi_norm (x i) _)) (h d.1) (norm_nonneg _) (by positivity)).trans_eq (mul_one _)
 
 /-- Evaluation in the field by the actual sum of the formal coefficients.
@@ -116,7 +116,7 @@ private theorem summable_formal_monomials (f : MvPowerSeries σ K)
   change ‖coeff d f * d.prod (fun i n => x i ^ n)‖ ≤ ‖x‖ ^ d.degree
   rw [norm_mul, Finsupp.prod, norm_prod]
   have hprod : (∏ i ∈ d.support, ‖x i ^ d i‖) ≤ ∏ i ∈ d.support, ‖x‖ ^ d i := by
-    apply Finset.prod_le_prod (fun _ _ => norm_nonneg _)
+    apply Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _)
     intro i _
     rw [norm_pow]
     gcongr

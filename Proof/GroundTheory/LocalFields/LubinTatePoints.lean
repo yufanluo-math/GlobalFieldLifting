@@ -44,7 +44,6 @@ theorem map_psEval [TopologicalSpace M] [TopologicalSpace M'] [T2Space M'] (ρ :
   convert h' using 1
   · funext d
     exact (map_psTerm ρ f x d).symm
-  · rfl
 
 end Term
 

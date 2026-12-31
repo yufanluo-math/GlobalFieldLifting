@@ -19,7 +19,7 @@ variable {σ S : Type*} [CommRing S] [UniformSpace S] [IsTopologicalRing S] [IsU
 variable [CompleteSpace S] [T2Space S] [IsLinearTopology S S] [IsLinearTopology Sᵐᵒᵖ S]
 
 omit [IsUniformAddGroup S] [CompleteSpace S] [T2Space S] in
-theorem hasEval_translate_variables (a : σ → S) (ha : HasEval a) :
+theorem hasEval_translate_variables433 (a : σ → S) (ha : HasEval a) :
     HasEval (fun i => (X i : MvPowerSeries σ S) + C (a i)) :=
   MvPowerSeries.HasEval.X.add (ha.map MvPowerSeries.WithPiTopology.continuous_C)
 
@@ -27,7 +27,7 @@ theorem hasEval_translate_variables (a : σ → S) (ha : HasEval a) :
 coordinates whose powers converge to zero. -/
 def integralTranslate433 (a : σ → S) (ha : HasEval a) :
     MvPowerSeries σ S →+* MvPowerSeries σ S :=
-  eval₂Hom MvPowerSeries.WithPiTopology.continuous_C (hasEval_translate_variables a ha)
+  eval₂Hom MvPowerSeries.WithPiTopology.continuous_C (hasEval_translate_variables433 a ha)
 
 /-- Evaluating translated equations at an increment gives actual evaluation
 of the original equations at the translated point. -/
@@ -53,7 +53,7 @@ theorem eval_integralTranslate433 (a b : σ → S) (ha : HasEval a) (hb : HasEva
     rw [coe_eval₂Hom, eval₂_C, eval₂_X]
     exact add_comm _ _
   have heq := congrFun (comp_eval₂ MvPowerSeries.WithPiTopology.continuous_C
-    (hasEval_translate_variables a ha) hE) f
+    (hasEval_translate_variables433 a ha) hE) f
   rw [hcoeff, hvar] at heq
   simpa only [Function.comp_apply, E, coe_eval₂Hom, integralTranslate433] using heq
 
@@ -118,7 +118,7 @@ theorem translatedLinearCoeff_eq_eval_native_pderiv (i : σ) (a : σ → S) (ha 
   have hT : Continuous (integralTranslate433 a ha) := by
     unfold integralTranslate433
     rw [coe_eval₂Hom]
-    exact continuous_eval₂ MvPowerSeries.WithPiTopology.continuous_C (hasEval_translate_variables a ha)
+    exact continuous_eval₂ MvPowerSeries.WithPiTopology.continuous_C (hasEval_translate_variables433 a ha)
   have hL : Continuous (fun g : MvPowerSeries σ S => coeff (Finsupp.single i 1) (integralTranslate433 a ha g)) :=
     (MvPowerSeries.WithPiTopology.continuous_coeff S (Finsupp.single i 1)).comp hT
   have hR : Continuous (fun g : MvPowerSeries σ S => eval₂ (RingHom.id S) a (MvPowerSeries.pderiv (R := S) i g)) :=

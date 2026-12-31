@@ -33,7 +33,7 @@ local instance : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
 attribute [local instance] ZMod.algebra
 local instance : Module P sl := Module.restrictScalars P k sl
 
-private def traceZeroTestUnit433 (i j : I) (hij : i ≠ j) (a : k) : sl :=
+def traceZeroTestUnit433 (i j : I) (hij : i ≠ j) (a : k) : sl :=
   ⟨Matrix.single i j a, Matrix.trace_single_eq_of_ne i j a hij⟩
 
 omit [Fintype k] in
