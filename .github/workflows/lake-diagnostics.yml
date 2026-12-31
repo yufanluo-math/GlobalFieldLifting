@@ -19,42 +19,43 @@ jobs:
       - id: patch
         name: Update Mathlib imports and helper visibility
         run: |
-          if [ "$(git rev-parse HEAD)" = d188c531b8be6c4e0535615c5c1a683baf73becb ]; then
+          if [ "$(git rev-parse HEAD)" = 96cc646fcfe7657ef6bf741ebbd11a485f048adc ]; then
             python3 - <<'PY'
           from pathlib import Path
           import re
-          helpers=set('PrincipalAdicMatrixKernel TraceCompositionDual433 TraceZeroCoordinateBasis433 FractionFieldDerivation433 DedekindValuationCenter FormalFrobeniusBlocks433 TruncatedPolynomialDerivative433 DvrFractionNorm433 TameJordanCentralizerDet'.split())
+          expose=set('CompactMatrixRelationRows CompactMatrixFiniteLevel ActualAdicCompactDefect JordanCommutantCoordinates TruncatedMatrixScalarLog433 TraceZeroAlternatingUniqueness433 FiniteFieldFrobeniusSemilinearSplit433 FormalFrobeniusBasis433'.split())
           for path in Path('Proof').rglob('*.lean'):
               old=s=path.read_text()
               n=path.stem
-              deps=[]
-              if 'Fintype.sum_eq_single' in s: deps.append('Data.Fintype.BigOperators')
-              if any(x in s for x in ['.topologicalClosure','mem_closure_iff_nhds_one','isClosed_of_isOpen']) and 'import Mathlib\n' not in s:
-                  deps.append('Topology.Algebra.Group.Subgroup')
-              if n in ['FilteredCyclicGenerators','FilteredPowerGenerators','QuadraticCharacterKummer','EulerLower','OCPadicPrincipalUnitClosure','Cyclotomic','AnalyticFreeCoordinateChart433','FiniteFieldFrobeniusEndBasis433','TruncRing','CompactNoetherianLocalIsAdic433','PadicFixedDeterminantSpecialization433','SpectralAdicProlongation'] and 'import Mathlib\n' not in s:
-                  deps=['']
-              if deps:
-                  lines=''.join('public import Mathlib'+('.'+d if d else '')+'\n' for d in deps if 'import Mathlib.'+d+'\n' not in s)
-                  s=s.replace('module\n','module\n'+lines,1) if s.startswith('module\n') else s
-              if n in helpers:
-                  s=re.sub(r'(?m)^private (?=(?:noncomputable )?(?:def|abbrev|lemma|theorem) )','',s)
-              if n=='Inverse' and 'existsUnique_invStep' in s:
-                  s=s.replace('private noncomputable def invStep ','noncomputable def invStep ').replace('private lemma existsUnique_invStep ','lemma existsUnique_invStep ')
-              if n in ['FormalJacobianTranslation433','IntegralPowerSeriesTranslation']:
-                  s=s.replace('private theorem hasEval_translate_variables','theorem hasEval_translate_variables').replace('private theorem continuous_native_pderiv','theorem continuous_native_pderiv')
-              if n=='LocalGraph':s=s.replace('Subgroup.card_dvd_of_surjective f hf','Subgroup.card_dvd_of_surjective hf')
-              if n=='SelmerConePairing':s=s.replace('noncomputable section','noncomputable section\nset_option maxHeartbeats 4000000',1)
-              if n=='DiagonalMixedChar':s=s.replace('[IsAddTorsionFree K]','[HasUniqueDiv K]')
-              if n=='ExistsEqNsmulOfProjEqZero':s=s.replace('nsmul_right_injective n hn x y h := by','eq_of_nsmul_eq_nsmul_of_addCommute := by\n    intro n hn x y _ h')
-              if n=='LocalFieldAtPlace':s=s.replace("toNNReal_neg_apply _ hx', key]","toNNReal_neg_apply _ hx']")
-              if n=='CGPlaceDefs':s=s.replace("WellFoundedGT, isWellFounded_iff,","WellFoundedGT,")
-              if n=='ValuationTransport':s=s.replace("    Ideal.ramificationIdx'_eq_ramificationIdx' w.asIdeal W.asIdeal\n      (Ideal.map_ne_bot_of_ne_bot w.ne_bot),\n",'')
-              if n=='Character' and 'CyclotomicCharacters' in str(path):s=s.replace('  convert h\n  exact Subsingleton.elim _ _','  convert h',1)
-              if n=='LocalSymbol' and 'InfiniteNormIndex' in str(path):s=s.replace('  exact if_congr Iff.rfl rfl rfl\n','',1)
-              if n=='IdeleNorms':s=s.replace('.2 v = 1 := by simp\n','.2 v = 1 := by simp <;> rfl\n')
-              s=s.replace('Ideal.isMaximal_comap_of_isIntegral_of_isMaximal ', 'Ideal.isMaximal_under_of_isIntegral_of_isMaximal ').replace('Ideal.isMaximal_of_isIntegral_of_isMaximal_comap ', 'Ideal.isMaximal_of_isIntegral_of_isMaximal_under ')
-              s=re.sub(r'Ideal.ramificationIdx_pos (w\.asIdeal|w\.1\.asIdeal|q\.1) (\(𝓞 [\w.]+\)|R)',r'Ideal.ramificationIdx_pos (q := \1) (R := \2)',s)
-              s=re.sub(r'\bpderiv ([RSkK]) (?=\(|i\b|j\b|none\b)',r'pderiv (R := \1) ',s)
+              if n in expose:
+                  s=re.sub(r'(?m)^private (?=(?:noncomputable )?(?:def|abbrev|lemma|theorem|instance) )','',s)
+              if n=='FormalJacobianTranslation433':s=s.replace('hasEval_translate_variables','hasEval_translate_variables433')
+              if n in ['LocalTameFinite','MarkedToralIntegralContinuity433','GlobalCochainDescent'] and 'import Mathlib\n' not in s:
+                  s=s.replace('module\n','module\npublic import Mathlib\n',1)
+              if n in ['TemporaryDualH1','MovingNumberAdjust','BlocksBilinear']:
+                  s=s.replace('noncomputable section','noncomputable section\nattribute [local instance 2000] Submodule.module',1)
+              if n=='IsDiscreteRepIffForallExistsOpenNormalSubgroup':s=s.replace('  ext g\n  simp\n\nend Stabilizer','  ext g\n  simp [Representation.isTrivial_apply]\n\nend Stabilizer')
+              if n=='UnitsBasic' and 'LocalFields' in str(path):
+                  s=s.replace('    (IsNonarchimedeanLocalField.valueGroupWithZeroIsoInt K).toMulEquiv.toMonoidWithZeroHom\n    (IsNonarchimedeanLocalField.valueGroupWithZeroIsoInt K).toOrderIso.monotone','    { (IsNonarchimedeanLocalField.valueGroupWithZeroIsoInt K).toMulEquiv.toMonoidWithZeroHom with\n      monotone\' := (IsNonarchimedeanLocalField.valueGroupWithZeroIsoInt K).toOrderIso.monotone }')
+              if n=='ExistsEqNsmulOfProjEqZero':s=s.replace('    simp only at h\n    rw [nsmul_sub','    rw [nsmul_sub')
+              if n=='ContinuousCompletionMap':s=s.replace("he, ← Ideal.ramificationIdx'_eq_ramificationIdx v.asIdeal w.asIdeal v.ne_bot,",'he,')
+              if n=='CompletionAtPlace':s=s.replace('  exact (valuation_liesOver L v w k).symm',"  rw [Ideal.ramificationIdx'_eq_ramificationIdx v.asIdeal w.asIdeal v.ne_bot]\n  simpa only [Algebra.algebraMap_self, RingHom.id_apply] using (valuation_liesOver L v w k).symm")
+              if n=='TruncRing':s=s.replace('coeff a.val (lift x)','(lift x).coeff a.val').replace('change coeff 0 x','change x.coeff 0')
+              if n=='SelmerConePairing':s=s.replace('set_option maxHeartbeats 4000000','set_option maxHeartbeats 24000000')
+              if n=='Splitting' and 'Brauer' in str(path):s=s.replace('fun a ha b hb ↦ ?_\n  rw [Subalgebra.mem_centralizer_iff] at hy','fun a ha b hb _ ↦ ?_\n  rw [Subalgebra.mem_centralizer_iff] at hy')
+              if n=='LubinTatePoints':s=s.replace('    exact (map_psTerm ρ f x d).symm\n  · rfl','    exact (map_psTerm ρ f x d).symm')
+              if n=='RationalCyclotomic':s=s.replace('  convert h\n  exact Subsingleton.elim _ _','  convert h')
+              if n=='SUnits':s=s.replace('      rw [multiplicity_eq_zero]\n      intro hdvd','      apply multiplicity_eq_zero_of_not_dvd\n      intro hdvd')
+              if n=='HeckeChar':s=s.replace('multiplicity_eq_zero.2 hv','multiplicity_eq_zero_of_not_dvd hv')
+              if n=='CompletionBaseZero':s=s.replace('have mem : P.coeff ∈','have mem : (fun i => P.coeff i) ∈')
+              if n=='OriginalCoefficientOrderContainsWittOfItsOwnResidue433':s=s.replace('    rw [RingHom.comap_ker, show g.toRingHom','    change Ideal.comap (algebraMap ℤ_[p] A) (RingHom.ker g.toRingHom) = ⊥\n    rw [RingHom.comap_ker, show g.toRingHom')
+              if n=='CompactNoetherianLocalIsAdic433':s=s.replace('  · intro x hx\n    have hzero','  · rw [mem_nhdsSet_iff_forall]\n    intro x hx\n    have hzero')
+              if n.startswith('TheChosenWittCyclotomicAlgebraHasItsOriginalResidue'):s=s.replace('∈ M.comap (algebraMap W A) := by','∈ M.under W := by')
+              if n=='IdeleNorms':s=s.replace('    simp [infiniteModule, finiteModule]\n','    simp [infiniteModule, finiteModule] <;> apply finprod_eq_one_of_forall_eq_one <;> intro v <;> exact norm_one\n',1)
+              if n=='TraceFourier':s=s.replace('one_smul]\n\ndef sqrtTwoSMulComplex','one_smul]\n  exact (mapComplexCoord K a).continuous.aemeasurable\n\ndef sqrtTwoSMulComplex')
+              if n in ['AnalyticFormalSeries433','PrimeZetaPole','IntegralJacobianDeterminant']:
+                  s=s.replace('Finset.prod_le_prod (fun','Finset.prod_le_prod₀ (fun').replace('Finset.prod_le_one (fun','Finset.prod_le_one₀ (fun')
+              s=re.sub(r'\.out (\d+) (\d+)\b',lambda m:'.out %d %d'%(int(m[1])+1,int(m[2])+1),s)
               if s!=old:
                   assert s.count('sorry')==old.count('sorry') and s.count('axiom ')==old.count('axiom ')
                   path.write_text(s)
@@ -63,7 +64,7 @@ jobs:
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
             git add -u Proof
-            git commit -m 'Port finite sums, subgroup closure, adic helpers and power series derivatives to Lean 4.35'
+            git commit -m 'Resolve helper collision, update TFAE indices, valuations, products and multiplicities'
             git push origin HEAD:main
           fi
           echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
