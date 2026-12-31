@@ -1,0 +1,29 @@
+module
+
+public import Mathlib
+public import GroundTheory.TateCohomology.CoresRes
+
+@[expose] public section
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option maxSynthPendingDepth 3
+set_option maxHeartbeats 4000000
+set_option synthInstance.maxHeartbeats 400000
+
+set_option maxSynthPendingDepth 1
+
+namespace GroundTheory.GroupCoh
+
+open CategoryTheory
+
+universe u
+
+variable {k G : Type u} [CommRing k] [Group G] [Fintype G]
+
+theorem tateCores_app_tateRes_app_apply (S : Subgroup G) [Fintype S] (A : Rep.{u} k G) (n : ℤ)
+    (x : tateCohomology A n) :
+    ((tateCores S n).app A).hom (((tateRes S n).app A).hom x) = S.index • x := by
+  have h := congrArg (fun f => f.hom x) (tateRes_app_comp_tateCores_app S A n)
+  simpa using h
+
+end GroundTheory.GroupCoh

@@ -1,0 +1,56 @@
+version: "v0.4"
+project:
+  name: Lifting mod p Galois representations over global fields (cross-characteristic function fields)
+  authors: ["Yufan Luo"]
+  responsible_maintainers: ["Yufan Luo"]
+  license: CC-BY-SA-4.0
+  description: >-
+    A continuous representation over a finite field of characteristic p of the absolute
+    Galois group of a global function field of characteristic different from p admits
+    a characteristic-zero lift with finite ramification after coefficient extension.
+sources:
+  - title: Lifting mod p Galois representations over global fields
+    authors: ["Yufan Luo"]
+    id: "https://arxiv.org/abs/2612.44356"
+    type: paper
+    location: "Theorem 1.1, cross-characteristic function fields"
+    relationship: formalizes
+    license: CC-BY-SA-4.0
+    author_endorsement: participated
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11F80"]
+status:
+  scope: Original direct proof for cross-characteristic function fields. The Lake port awaits checking. Counts exclude the isolated challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: LiftingClaim.proved
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+      literature_dependencies: []
+automation:
+  methods:
+    - method: manual
+      prompting_notes: The author developed the problem and examples.
+    - method: agent
+      framework: OpenAI ChatGPT
+      prompting_notes: Assistance with proof strategies and verification.
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Port of the Lean supplement to Lake and Comparator.
+fidelity:
+  divergences: The target includes rank zero. The number field and equal-characteristic cases are excluded.
+review:
+  status: self-assessed
+  notes: The new port requires independent checking.
+alignment:
+  namespace: LiftingClaim
+  statements:
+    - source: "Theorem 1.1, cross-characteristic function fields"
+      lean: LiftingClaim.proved
+      module: Solution
+      note: Uses GlobalProof.FF.theorem_1_1_cross_characteristic.
