@@ -1,0 +1,27 @@
+name: Equal characteristic lemmas
+on:
+  push:
+    branches: [equal-characteristic]
+    paths: ['Equal/**', '.github/workflows/equal-check.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install elan and get pinned Mathlib cache
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake exe cache get Mathlib/RingTheory/Valuation/RamificationGroup.lean Mathlib/Tactic/LinearCombination.lean Mathlib/FieldTheory/IsAlgClosed/Basic.lean
+      - name: Check equal-characteristic lemmas
+        run: |
+          shopt -s nullglob
+          for f in Equal/*.lean; do
+            lake env lean --trust=0 "$f"
+          done
