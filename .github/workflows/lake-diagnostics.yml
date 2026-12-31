@@ -17,18 +17,53 @@ jobs:
         with:
           ref: main
       - id: patch
-        name: Fix confirmed module visibility and import errors on the initial port
+        name: Update Mathlib imports and helper visibility
         run: |
-          if [ "$(git rev-parse HEAD)" = 5c50df796405cc7121ac373bf404b1b122c81baa ]; then
-            cd Proof
-            sed -i -e 's/have ho : IsOpen W/have ho : IsClopen W/' -e 's/\.isOpen_fiber _/.isClopen_fiber _/' -e 's/ProfiniteGrp.exist_openNormalSubgroup_sub_open_nhds_of_one/IsTopologicalGroup.exist_openNormalSubgroup_sub_clopen_nhds_of_one/' NewProof/Chebotarev.lean
-            sed -i '/^public import Mathlib.LinearAlgebra.BilinearMap/a public import Mathlib.Algebra.BigOperators.Ring.Finset\npublic import Mathlib.Algebra.BigOperators.Group.Finset.Basic' NewProof/Alternating.lean
-            sed -i -E 's/^private (def adicMatrix|theorem (exists_adic|adicEntry_ext|reduce_adic|adicMatrix_ext))/\1/' NewProof/SelmerAdic.lean AdicRepresentationLimit.lean
+          if [ "$(git rev-parse HEAD)" = d188c531b8be6c4e0535615c5c1a683baf73becb ]; then
+            python3 - <<'PY'
+          from pathlib import Path
+          import re
+          helpers=set('PrincipalAdicMatrixKernel TraceCompositionDual433 TraceZeroCoordinateBasis433 FractionFieldDerivation433 DedekindValuationCenter FormalFrobeniusBlocks433 TruncatedPolynomialDerivative433 DvrFractionNorm433 TameJordanCentralizerDet'.split())
+          for path in Path('Proof').rglob('*.lean'):
+              old=s=path.read_text()
+              n=path.stem
+              deps=[]
+              if 'Fintype.sum_eq_single' in s: deps.append('Data.Fintype.BigOperators')
+              if any(x in s for x in ['.topologicalClosure','mem_closure_iff_nhds_one','isClosed_of_isOpen']) and 'import Mathlib\n' not in s:
+                  deps.append('Topology.Algebra.Group.Subgroup')
+              if n in ['FilteredCyclicGenerators','FilteredPowerGenerators','QuadraticCharacterKummer','EulerLower','OCPadicPrincipalUnitClosure','Cyclotomic','AnalyticFreeCoordinateChart433','FiniteFieldFrobeniusEndBasis433','TruncRing','CompactNoetherianLocalIsAdic433','PadicFixedDeterminantSpecialization433','SpectralAdicProlongation'] and 'import Mathlib\n' not in s:
+                  deps=['']
+              if deps:
+                  lines=''.join('public import Mathlib'+('.'+d if d else '')+'\n' for d in deps if 'import Mathlib.'+d+'\n' not in s)
+                  s=s.replace('module\n','module\n'+lines,1) if s.startswith('module\n') else s
+              if n in helpers:
+                  s=re.sub(r'(?m)^private (?=(?:noncomputable )?(?:def|abbrev|lemma|theorem) )','',s)
+              if n=='Inverse' and 'existsUnique_invStep' in s:
+                  s=s.replace('private noncomputable def invStep ','noncomputable def invStep ').replace('private lemma existsUnique_invStep ','lemma existsUnique_invStep ')
+              if n in ['FormalJacobianTranslation433','IntegralPowerSeriesTranslation']:
+                  s=s.replace('private theorem hasEval_translate_variables','theorem hasEval_translate_variables').replace('private theorem continuous_native_pderiv','theorem continuous_native_pderiv')
+              if n=='LocalGraph':s=s.replace('Subgroup.card_dvd_of_surjective f hf','Subgroup.card_dvd_of_surjective hf')
+              if n=='SelmerConePairing':s=s.replace('noncomputable section','noncomputable section\nset_option maxHeartbeats 4000000',1)
+              if n=='DiagonalMixedChar':s=s.replace('[IsAddTorsionFree K]','[HasUniqueDiv K]')
+              if n=='ExistsEqNsmulOfProjEqZero':s=s.replace('nsmul_right_injective n hn x y h := by','eq_of_nsmul_eq_nsmul_of_addCommute := by\n    intro n hn x y _ h')
+              if n=='LocalFieldAtPlace':s=s.replace("toNNReal_neg_apply _ hx', key]","toNNReal_neg_apply _ hx']")
+              if n=='CGPlaceDefs':s=s.replace("WellFoundedGT, isWellFounded_iff,","WellFoundedGT,")
+              if n=='ValuationTransport':s=s.replace("    Ideal.ramificationIdx'_eq_ramificationIdx' w.asIdeal W.asIdeal\n      (Ideal.map_ne_bot_of_ne_bot w.ne_bot),\n",'')
+              if n=='Character' and 'CyclotomicCharacters' in str(path):s=s.replace('  convert h\n  exact Subsingleton.elim _ _','  convert h',1)
+              if n=='LocalSymbol' and 'InfiniteNormIndex' in str(path):s=s.replace('  exact if_congr Iff.rfl rfl rfl\n','',1)
+              if n=='IdeleNorms':s=s.replace('.2 v = 1 := by simp\n','.2 v = 1 := by simp <;> rfl\n')
+              s=s.replace('Ideal.isMaximal_comap_of_isIntegral_of_isMaximal ', 'Ideal.isMaximal_under_of_isIntegral_of_isMaximal ').replace('Ideal.isMaximal_of_isIntegral_of_isMaximal_comap ', 'Ideal.isMaximal_of_isIntegral_of_isMaximal_under ')
+              s=re.sub(r'Ideal.ramificationIdx_pos (w\.asIdeal|w\.1\.asIdeal|q\.1) (\(𝓞 [\w.]+\)|R)',r'Ideal.ramificationIdx_pos (q := \1) (R := \2)',s)
+              s=re.sub(r'\bpderiv ([RSkK]) (?=\(|i\b|j\b|none\b)',r'pderiv (R := \1) ',s)
+              if s!=old:
+                  assert s.count('sorry')==old.count('sorry') and s.count('axiom ')==old.count('axiom ')
+                  path.write_text(s)
+          PY
             git diff --stat
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add NewProof/{Chebotarev,Alternating,SelmerAdic}.lean AdicRepresentationLimit.lean
-            git commit -m 'Use clopen fibers, import finite sums and expose adic matrix constructions'
+            git add -u Proof
+            git commit -m 'Port finite sums, subgroup closure, adic helpers and power series derivatives to Lean 4.35'
             git push origin HEAD:main
           fi
           echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
