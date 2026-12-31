@@ -1,4 +1,5 @@
 module
+public import Mathlib
 
 public import Mathlib.Analysis.Analytic.Inverse
 public import Mathlib.Analysis.Calculus.FDeriv.Analytic

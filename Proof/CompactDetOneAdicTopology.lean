@@ -1,4 +1,5 @@
 module
+public import Mathlib.Topology.Algebra.Group.Subgroup
 
 public import CompactDetOnePowerGenerators
 public import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology

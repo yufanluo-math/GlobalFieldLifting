@@ -64,7 +64,7 @@ theorem graph_kernel (ht : ∀ p, π (t p) = p) (hz : ∀ x ∈ π.ker, ∀ y, C
     obtain ⟨z,hz,hq⟩ := graph_pair ht 1 x
       ((map_one _).trans (MonoidHom.mem_ker.mp x.property).symm)
     exact ⟨⟨z,hz⟩,Subtype.ext hq⟩
-  refine ⟨Subgroup.card_dvd_of_surjective f hf,?_⟩
+  refine ⟨Subgroup.card_dvd_of_surjective hf,?_⟩
   intro x hx y
   obtain ⟨z,hz'⟩ := hf ⟨x,hx⟩
   have he : q z = x := congrArg Subtype.val hz'

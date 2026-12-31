@@ -28,7 +28,7 @@ theorem coeff_renameEquiv_domCongr433 (e : σ ≃ τ) (d : σ →₀ ℕ)
 /-- Transport an actual formal partial derivative under a permutation
 or reindexing of the variables. -/
 theorem renameEquiv_pderiv433 (e : σ ≃ τ) (i : σ) (f : MvPowerSeries σ R) :
-    renameEquiv R e (pderiv R i f) = pderiv R (e i) (renameEquiv R e f) := by
+    renameEquiv R e (pderiv (R := R) i f) = pderiv (R := R) (e i) (renameEquiv R e f) := by
   apply MvPowerSeries.ext
   intro m
   obtain ⟨d, rfl⟩ := (Finsupp.domCongr e).surjective m
@@ -69,8 +69,8 @@ theorem rename_selectedJacobianMinor_to_active_columns433
   congr 1
   apply Matrix.ext
   intro j i
-  change renameEquiv R E.symm (pderiv R (c i) (F j)) =
-    pderiv R (Sum.inl i) (renameEquiv R E.symm (F j))
+  change renameEquiv R E.symm (pderiv (R := R) (c i) (F j)) =
+    pderiv (R := R) (Sum.inl i) (renameEquiv R E.symm (F j))
   rw [renameEquiv_pderiv433]
   have hi : E.symm (c i) = Sum.inl i := E.symm_apply_eq.mpr (selectedColumnsEquiv433_inl c i).symm
   rw [hi]

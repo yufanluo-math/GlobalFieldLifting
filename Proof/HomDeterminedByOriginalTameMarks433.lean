@@ -1,4 +1,5 @@
 module
+public import Mathlib.Topology.Algebra.Group.Subgroup
 
 public import MarkedToralOriginalTameMarks433
 public import MarkedToralSplitGlue433

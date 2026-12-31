@@ -1,4 +1,5 @@
 module
+public import Mathlib
 
 public import Mathlib.FieldTheory.Galois.Infinite
 public import Mathlib.Data.ZMod.Basic

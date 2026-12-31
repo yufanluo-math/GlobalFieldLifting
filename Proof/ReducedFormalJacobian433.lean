@@ -17,14 +17,14 @@ variable {R S σ J : Type*} [CommRing R] [CommRing S]
 /-- Reduction of the coefficients commutes with the actual partial derivative,
 including in positive characteristic. -/
 theorem map_pderiv (r : R →+* S) (i : σ) (f : MvPowerSeries σ R) :
-    MvPowerSeries.map r (pderiv R i f) = pderiv S i (MvPowerSeries.map r f) := by
+    MvPowerSeries.map r (pderiv (R := R) i f) = pderiv (R := S) i (MvPowerSeries.map r f) := by
   ext n
   simp only [coeff_map, coeff_pderiv, map_mul, map_add, map_natCast, map_one]
 
 /-- The formal determinant of the Jacobian in the selected columns. -/
 def selectedJacobianMinor [Fintype J] [DecidableEq J]
     (columns : J → σ) (F : J → MvPowerSeries σ R) : MvPowerSeries σ R :=
-  (Matrix.of fun j i => pderiv R (columns i) (F j)).det
+  (Matrix.of fun j i => pderiv (R := R) (columns i) (F j)).det
 
 /-- The formal minor under the coefficient map is the minor of the actual
 coefficient-mapped equations. -/

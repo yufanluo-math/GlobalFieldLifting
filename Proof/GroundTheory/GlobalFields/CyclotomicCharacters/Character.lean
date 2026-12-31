@@ -28,7 +28,6 @@ instance isAlgClosure_rat : IsAlgClosure ℚ ℚ̄ := by
   let i : Algebra ℚ ℚ̄ := AlgebraicClosure.instAlgebra ℚ (R := ℚ)
   have h : IsAlgClosure ℚ ℚ̄ := inferInstance
   convert h
-  exact Subsingleton.elim _ _
 
 section FixingSubgroup
 

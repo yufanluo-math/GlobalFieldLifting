@@ -24,7 +24,7 @@ section Exponents
 
 variable [Fintype σ]
 
-private def finiteExponent433 (f : σ → ℕ) : σ →₀ ℕ := by
+def finiteExponent433 (f : σ → ℕ) : σ →₀ ℕ := by
   classical
   exact Finsupp.onFinset Finset.univ f (fun _ _ => Finset.mem_univ _)
 
@@ -38,11 +38,11 @@ def frobeniusResidueExponent433 (a : σ → Fin p) : σ →₀ ℕ :=
 @[simp] theorem frobeniusResidueExponent433_apply (a : σ → Fin p) (i : σ) :
     frobeniusResidueExponent433 a i = (a i).val := rfl
 
-private theorem add_exponent_mod_of_dvd (a t : ℕ) (ha : a < p) (ht : p ∣ t) :
+theorem add_exponent_mod_of_dvd (a t : ℕ) (ha : a < p) (ht : p ∣ t) :
     (a + t) % p = a := by
   rw [Nat.add_mod, Nat.mod_eq_zero_of_dvd ht, add_zero, Nat.mod_mod, Nat.mod_eq_of_lt ha]
 
-private theorem frobeniusExponent_mod (a : σ → Fin p) (n : σ →₀ ℕ) (i : σ) :
+theorem frobeniusExponent_mod (a : σ → Fin p) (n : σ →₀ ℕ) (i : σ) :
     (frobeniusResidueExponent433 a + p • n) i % p = (a i).val := by
   simp only [Finsupp.add_apply, Finsupp.smul_apply, nsmul_eq_mul, frobeniusResidueExponent433_apply]
   exact add_exponent_mod_of_dvd _ _ (a i).isLt (dvd_mul_right _ _)
@@ -53,12 +53,12 @@ section ExpChar
 
 variable [ExpChar k p]
 
-private theorem coeff_frobenius_pow_smul (hp : p ≠ 0) (f : MvPowerSeries σ k)
+theorem coeff_frobenius_pow_smul (hp : p ≠ 0) (f : MvPowerSeries σ k)
     (n : σ →₀ ℕ) : coeff (p • n) (f ^ p) = (coeff n f) ^ p := by
   have h := congrArg (coeff (p • n)) (MvPowerSeries.map_frobenius_expand p hp (f := f)).symm
   simpa only [coeff_map, coeff_expand_smul, frobenius_def] using h
 
-private theorem coeff_frobenius_pow_of_not_dvd (hp : p ≠ 0) (f : MvPowerSeries σ k)
+theorem coeff_frobenius_pow_of_not_dvd (hp : p ≠ 0) (f : MvPowerSeries σ k)
     {n : σ →₀ ℕ} {i : σ} (hi : ¬ p ∣ n i) : coeff n (f ^ p) = 0 := by
   rw [← MvPowerSeries.map_frobenius_expand p hp, coeff_map,
     coeff_expand_of_not_dvd p hp f hi, map_zero]

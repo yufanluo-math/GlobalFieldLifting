@@ -1,4 +1,5 @@
 module
+public import Mathlib.Data.Fintype.BigOperators
 
 public import Mathlib
 public import GroundTheory.TateCohomology.Induced

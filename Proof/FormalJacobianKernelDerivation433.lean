@@ -28,7 +28,7 @@ images. -/
 def formalJacobianKernelDerivation433
     (F : J → MvPowerSeries σ k) (hP : P = Ideal.span (Set.range F)) (v : σ → L)
     (hv : ∀ j, (∑ i, algebraMap (MvPowerSeries σ k ⧸ P) L
-      (Ideal.Quotient.mk P (pderiv k i (F j))) * v i) = 0) :
+      (Ideal.Quotient.mk P (pderiv (R := k) i (F j))) * v i) = 0) :
     {D : Derivation k L L // ∀ i : σ,
       D (algebraMap (MvPowerSeries σ k ⧸ P) L (Ideal.Quotient.mk P (X i))) = v i} := by
   classical
@@ -55,7 +55,7 @@ def formalJacobianKernelDerivation433
       rw [formalDerivationOfVariables433_apply]
       refine (Finset.sum_congr rfl fun i _ => ?_).trans (hv j)
       rw [Algebra.smul_def]
-      exact congrArg (fun z : L => z * v i) (hmap (pderiv k i (F j)))
+      exact congrArg (fun z : L => z * v i) (hmap (pderiv (R := k) i (F j)))
     · intro x y _ _ hx hy
       rw [map_add, hx, hy, add_zero]
     · intro a x hx hDx
@@ -77,7 +77,7 @@ def formalJacobianKernelDerivation433
 theorem formalJacobianKernelDerivation433_X
     (F : J → MvPowerSeries σ k) (hP : P = Ideal.span (Set.range F)) (v : σ → L)
     (hv : ∀ j, (∑ i, algebraMap (MvPowerSeries σ k ⧸ P) L
-      (Ideal.Quotient.mk P (pderiv k i (F j))) * v i) = 0) (i : σ) :
+      (Ideal.Quotient.mk P (pderiv (R := k) i (F j))) * v i) = 0) (i : σ) :
     (formalJacobianKernelDerivation433 P F hP v hv).1
       (algebraMap (MvPowerSeries σ k ⧸ P) L (Ideal.Quotient.mk P (X i))) = v i :=
   (formalJacobianKernelDerivation433 P F hP v hv).2 i

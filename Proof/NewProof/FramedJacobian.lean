@@ -27,7 +27,7 @@ variable {σ R S : Type*} [CommRing R] [CommRing S] {r : ℕ}
 
 def partials (a : Fin r → σ) (F : Fin r → MvPowerSeries σ R) :
     Matrix (Fin r) (Fin r) (MvPowerSeries σ R) :=
-  Matrix.of fun i j => pderiv R (a j) (F i)
+  Matrix.of fun i j => pderiv (R := R) (a j) (F i)
 
 theorem partials_change (q : MvPowerSeries σ R →+* S)
     (a : Fin r → σ) (F G : Fin r → MvPowerSeries σ R)
@@ -38,7 +38,7 @@ theorem partials_change (q : MvPowerSeries σ R →+* S)
   refine ⟨Matrix.of (fun i j => q (c i j)),?_⟩
   apply Matrix.ext
   intro i j
-  change q (pderiv R (a j) (G i)) = _
+  change q (pderiv (R := R) (a j) (G i)) = _
   rw [← hc i,map_sum,map_sum,Matrix.mul_apply]
   apply Finset.sum_congr rfl
   intro l _
@@ -69,7 +69,7 @@ theorem minor_map (f : R →+* S) (a : Fin r → σ) (F : Fin r → MvPowerSerie
   congr 1
   apply Matrix.ext
   intro i j
-  change MvPowerSeries.map f (pderiv R (a j) (F i)) = pderiv S (a j) _
+  change MvPowerSeries.map f (pderiv (R := R) (a j) (F i)) = pderiv (R := S) (a j) _
   ext d
   simp only [coeff_map,coeff_pderiv,map_mul,map_add,map_natCast,map_one]
 

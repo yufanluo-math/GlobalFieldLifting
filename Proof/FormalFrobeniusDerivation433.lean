@@ -50,13 +50,13 @@ variable [IsScalarTower k (MvPowerSeries σ k) M]
 /-- The derivation with prescribed values on the variables. Its value on a
 series is the sum of the actual formal partial derivatives times those values. -/
 def formalDerivationOfVariables433 (v : σ → M) : Derivation k (MvPowerSeries σ k) M :=
-  ∑ i, (LinearMap.toSpanSingleton (MvPowerSeries σ k) M (v i)).compDer (pderiv k i)
+  ∑ i, (LinearMap.toSpanSingleton (MvPowerSeries σ k) M (v i)).compDer (pderiv (R := k) i)
 
 omit [DecidableEq σ] in
 theorem formalDerivationOfVariables433_apply (v : σ → M) (f : MvPowerSeries σ k) :
-    formalDerivationOfVariables433 v f = ∑ i, pderiv k i f • v i := by
+    formalDerivationOfVariables433 v f = ∑ i, pderiv (R := k) i f • v i := by
   change (Derivation.coeFnAddMonoidHom (∑ i,
-    (LinearMap.toSpanSingleton (MvPowerSeries σ k) M (v i)).compDer (pderiv k i))) f = _
+    (LinearMap.toSpanSingleton (MvPowerSeries σ k) M (v i)).compDer (pderiv (R := k) i))) f = _
   simp only [map_sum, Finset.sum_apply, Derivation.coeFnAddMonoidHom_apply,
     Derivation.coe_comp, LinearMap.comp_apply, LinearMap.coe_restrictScalars,
     Derivation.coeFn_coe, LinearMap.toSpanSingleton_apply]

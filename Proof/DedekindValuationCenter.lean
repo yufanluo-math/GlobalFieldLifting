@@ -18,7 +18,7 @@ variable {B L : Type*} [CommRing B] [IsDedekindDomain B] [Field L]
   [Algebra B L] [IsFractionRing B L]
   (w : ValuationSubring L) (hw : ∀ x : B, algebraMap B L x ∈ w)
 
-private def valuationCenterInclusion : B →+* w :=
+def valuationCenterInclusion : B →+* w :=
   (algebraMap B L).codRestrict w.toSubring hw
 
 def valuationCenterIdeal : Ideal B :=
@@ -32,7 +32,7 @@ theorem mem_valuationCenterIdeal_iff (x : B) :
   exact w.valuation_lt_one_iff (valuationCenterInclusion w hw x)
 
 omit [IsDedekindDomain B] [IsFractionRing B L] in
-private theorem inv_mem_of_not_mem_valuationCenter (s : B) (hs : s ∉ valuationCenterIdeal w hw) :
+theorem inv_mem_of_not_mem_valuationCenter (s : B) (hs : s ∉ valuationCenterIdeal w hw) :
     (algebraMap B L s)⁻¹ ∈ w := by
   have hunit : IsUnit (valuationCenterInclusion w hw s) :=
     not_not.mp (fun h => hs ((mem_maximalIdeal _).mpr h))

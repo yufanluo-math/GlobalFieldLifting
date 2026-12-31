@@ -31,7 +31,7 @@ theorem exists_special_fibre_formal_jacobian_minor_direct433
   let L := FractionRing A
   let e : K ≃ₐ[A] L := (FractionRing.algEquiv A K).symm
   let M : Matrix (Fin r) σ K :=
-    Matrix.of fun j i => algebraMap A K (Ideal.Quotient.mk P (pderiv k i (F j)))
+    Matrix.of fun j i => algebraMap A K (Ideal.Quotient.mk P (pderiv (R := k) i (F j)))
   have hRank : M.rank = r := formalJacobian_fullRank_atResidue433 hp F P rfl hreg
   have hrows : LinearIndependent K M.row := by
     apply linearIndependent_iff_card_eq_finrank_span.mpr
@@ -46,9 +46,9 @@ theorem exists_special_fibre_formal_jacobian_minor_direct433
     change e (c * x i) = e c * e (x i)
     exact map_mul e c (x i))
   have hRowFormula : (f ∘ M.row) = fun j i =>
-      algebraMap A L (Ideal.Quotient.mk P (pderiv k i (F j))) := by
+      algebraMap A L (Ideal.Quotient.mk P (pderiv (R := k) i (F j))) := by
     funext j i
-    change e (algebraMap A K (Ideal.Quotient.mk P (pderiv k i (F j)))) = _
+    change e (algebraMap A K (Ideal.Quotient.mk P (pderiv (R := k) i (F j)))) = _
     exact e.commutes _
   rw [hRowFormula] at hmapped
   exact LiftingCharZero.FormalArc.exists_selectedJacobianMinor_not_mem_of_generic_row_rank F P hmapped

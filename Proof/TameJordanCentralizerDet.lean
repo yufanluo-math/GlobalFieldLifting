@@ -26,12 +26,12 @@ abbrev Index {n : ℕ} (m : Fin n → ℕ) := Σ a : Degree n, Fin (m a.1)
 
 variable {n : ℕ} {m : Fin n → ℕ} {R : Type*} [CommRing R]
 
-private def weight (a : Degree n) : ℤ := (a.1.val : ℤ) - 2 * a.2.val
+def weight (a : Degree n) : ℤ := (a.1.val : ℤ) - 2 * a.2.val
 
-private def orderedDegree (a : Degree n) : ℤ ×ₗ ℕ :=
+def orderedDegree (a : Degree n) : ℤ ×ₗ ℕ :=
   toLex (weight a, a.1.val)
 
-private theorem orderedDegree_injective : Function.Injective (orderedDegree (n := n)) := by
+theorem orderedDegree_injective : Function.Injective (orderedDegree (n := n)) := by
   rintro ⟨i, a⟩ ⟨j, b⟩ h
   have hprod := toLex.injective h
   have hi : i = j := Fin.ext (congrArg Prod.snd hprod)
@@ -71,7 +71,7 @@ theorem generatorMatrix_blockTriangular
   rw [if_neg]
   omega
 
-private def degreeFiber (a : Degree n) :
+def degreeFiber (a : Degree n) :
     Fin (m a.1) ≃ { i : Index m // i.1 = a } where
   toFun i := ⟨⟨a, i⟩, rfl⟩
   invFun i := i.2 ▸ i.1.2
@@ -102,7 +102,7 @@ theorem generatorMatrix_det
   change (∏ _ : Fin (j.val + 1), (Matrix.of fun u v : Fin (m j) => c j j u v 0).det) = _
   rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
 
-private theorem generatorMatrix_strict
+theorem generatorMatrix_strict
     (c : ∀ i j : Fin n, Fin (m i) → Fin (m j) → ℕ → R)
     (hzero : ∀ j u v, c j j u v 0 = 0) :
     ∀ i j : Index m, weight j.1 ≤ weight i.1 → generatorMatrix c i j = 0 := by
@@ -118,7 +118,7 @@ private theorem generatorMatrix_strict
     exact hzero i u v
   · rfl
 
-private theorem strictMatrix_pow_zero_entry {C : Matrix (Index m) (Index m) R}
+theorem strictMatrix_pow_zero_entry {C : Matrix (Index m) (Index m) R}
     (hC : ∀ i j, weight j.1 ≤ weight i.1 → C i j = 0) (k : ℕ) :
     ∀ i j : Index m, weight j.1 < weight i.1 + k → (C ^ k) i j = 0 := by
   classical
@@ -154,7 +154,7 @@ theorem generatorMatrix_pow_eq_zero
     (i.1.1.val : ℤ) - 2*i.1.2.val + ↑(2*n)
   omega
 
-private theorem strictMatrix_prod_zero_entry
+theorem strictMatrix_prod_zero_entry
     (l : List (Matrix (Index m) (Index m) R))
     (hl : ∀ C ∈ l, ∀ i j, weight j.1 ≤ weight i.1 → C i j = 0) :
     ∀ i j : Index m, weight j.1 < weight i.1 + l.length → l.prod i j = 0 := by

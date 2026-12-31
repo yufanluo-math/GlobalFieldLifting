@@ -25,7 +25,7 @@ open Polynomial
 variable {R F K : Type*} [CommRing R] [Field F] [CommRing K] [Algebra K R]
   {r : R →+* F} {L D : R →+ F} {t : R}
 
-theorem exists_simple_relation [IsAddTorsionFree K]
+theorem exists_simple_relation [HasUniqueDiv K]
     (hinj : Function.Injective (algebraMap K R)) {x : R} (hx : IsAlgebraic K x) :
     ∃ p : K[X], aeval x p = 0 ∧ aeval x (derivative p) ≠ 0 := by
   classical

@@ -19,7 +19,7 @@ variable {σ S : Type*} [CommRing S] [UniformSpace S] [IsTopologicalRing S] [IsU
 variable [CompleteSpace S] [T2Space S] [IsLinearTopology S S] [IsLinearTopology Sᵐᵒᵖ S]
 
 omit [IsUniformAddGroup S] [CompleteSpace S] [T2Space S] in
-private theorem hasEval_translate_variables (a : σ → S) (ha : HasEval a) :
+theorem hasEval_translate_variables (a : σ → S) (ha : HasEval a) :
     HasEval (fun i => (X i : MvPowerSeries σ S) + C (a i)) :=
   MvPowerSeries.HasEval.X.add (ha.map MvPowerSeries.WithPiTopology.continuous_C)
 
@@ -58,11 +58,11 @@ theorem eval_integralTranslate433 (a b : σ → S) (ha : HasEval a) (hb : HasEva
   simpa only [Function.comp_apply, E, coe_eval₂Hom, integralTranslate433] using heq
 
 omit [IsUniformAddGroup S] [CompleteSpace S] [T2Space S] [IsLinearTopology S S] [IsLinearTopology Sᵐᵒᵖ S] in
-private theorem continuous_native_pderiv (i : σ) :
-    Continuous (MvPowerSeries.pderiv S i) := by
+theorem continuous_native_pderiv (i : σ) :
+    Continuous (MvPowerSeries.pderiv (R := S) i) := by
   apply continuous_pi
   intro d
-  change Continuous (fun f : MvPowerSeries σ S => coeff d (MvPowerSeries.pderiv S i f))
+  change Continuous (fun f : MvPowerSeries σ S => coeff d (MvPowerSeries.pderiv (R := S) i f))
   simp only [coeff_pderiv]
   exact (MvPowerSeries.WithPiTopology.continuous_coeff S (d + Finsupp.single i 1)).mul continuous_const
 
@@ -114,21 +114,21 @@ Mathlib's actual power-series partial derivative. -/
 theorem translatedLinearCoeff_eq_eval_native_pderiv (i : σ) (a : σ → S) (ha : HasEval a)
     (f : MvPowerSeries σ S) :
     coeff (Finsupp.single i 1) (integralTranslate433 a ha f) =
-      eval₂ (RingHom.id S) a (MvPowerSeries.pderiv S i f) := by
+      eval₂ (RingHom.id S) a (MvPowerSeries.pderiv (R := S) i f) := by
   have hT : Continuous (integralTranslate433 a ha) := by
     unfold integralTranslate433
     rw [coe_eval₂Hom]
     exact continuous_eval₂ MvPowerSeries.WithPiTopology.continuous_C (hasEval_translate_variables a ha)
   have hL : Continuous (fun g : MvPowerSeries σ S => coeff (Finsupp.single i 1) (integralTranslate433 a ha g)) :=
     (MvPowerSeries.WithPiTopology.continuous_coeff S (Finsupp.single i 1)).comp hT
-  have hR : Continuous (fun g : MvPowerSeries σ S => eval₂ (RingHom.id S) a (MvPowerSeries.pderiv S i g)) :=
+  have hR : Continuous (fun g : MvPowerSeries σ S => eval₂ (RingHom.id S) a (MvPowerSeries.pderiv (R := S) i g)) :=
     (continuous_eval₂ continuous_id ha).comp (continuous_native_pderiv i)
   have hd : DenseRange (fun p : MvPolynomial σ S => (p : MvPowerSeries σ S)) :=
     MvPowerSeries.WithPiTopology.denseRange_toMvPowerSeries
   have h := hd.equalizer hL hR (by
     funext p
     change coeff (Finsupp.single i 1) (integralTranslate433 a ha (p : MvPowerSeries σ S)) =
-      eval₂ (RingHom.id S) a (MvPowerSeries.pderiv S i (p : MvPowerSeries σ S))
+      eval₂ (RingHom.id S) a (MvPowerSeries.pderiv (R := S) i (p : MvPowerSeries σ S))
     rw [MvPowerSeries.pderiv_coe, eval₂_coe, translatedLinearCoeff_polynomial])
   exact congrFun h f
 

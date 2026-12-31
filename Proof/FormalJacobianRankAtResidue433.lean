@@ -23,7 +23,7 @@ theorem formalJacobian_fullRank_atResidue433 {k σ : Type*} [Field k] [Fintype �
     (P : Ideal (MvPowerSeries σ k)) [P.IsPrime] (hP : P = Ideal.span (Set.range F))
     (hregular : IsRegular (MvPowerSeries σ k) (List.ofFn F)) :
     (Matrix.of (fun j i => algebraMap (MvPowerSeries σ k ⧸ P) P.ResidueField
-      (Ideal.Quotient.mk P (pderiv k i (F j)))) : Matrix (Fin r) σ P.ResidueField).rank = r := by
+      (Ideal.Quotient.mk P (pderiv (R := k) i (F j)))) : Matrix (Fin r) σ P.ResidueField).rank = r := by
   let S := MvPowerSeries σ k
   let A := S ⧸ P
   let K := P.ResidueField
@@ -39,7 +39,7 @@ theorem formalJacobian_fullRank_atResidue433 {k σ : Type*} [Field k] [Fintype �
   let : CharP K p := charP_of_injective_ringHom (algebraMap k K).injective p
   let : ExpChar K p := formalLocalizationResidueExpChar433 P
   let M : Matrix (Fin r) σ K := Matrix.of fun j i =>
-    algebraMap A K (Ideal.Quotient.mk P (pderiv k i (F j)))
+    algebraMap A K (Ideal.Quotient.mk P (pderiv (R := k) i (F j)))
   let a (i : σ) : K := algebraMap A K (Ideal.Quotient.mk P (X i))
   have hlist : Ideal.ofList (List.ofFn F) = P := by
     rw [hP]
@@ -60,7 +60,7 @@ theorem formalJacobian_fullRank_atResidue433 {k σ : Type*} [Field k] [Fintype �
     intro v hv
     have hv0 : M.mulVecLin v.val = 0 := v.property
     have hvRow (j : Fin r) : (∑ i, algebraMap A K
-        (Ideal.Quotient.mk P (pderiv k i (F j))) * v.val i) = 0 := congrFun hv0 j
+        (Ideal.Quotient.mk P (pderiv (R := k) i (F j))) * v.val i) = 0 := congrFun hv0 j
     let D := formalJacobianKernelDerivation433 P F hP v.val hvRow
     have hzero (x : K) (hx : x ∈ a '' (t : Set σ)) : D.1 x = 0 := by
       obtain ⟨i, hi, rfl⟩ := hx

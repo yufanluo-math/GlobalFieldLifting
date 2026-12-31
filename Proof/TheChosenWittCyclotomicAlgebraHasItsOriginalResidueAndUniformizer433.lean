@@ -48,7 +48,7 @@ theorem theChosenWittCyclotomicAlgebraHasItsOriginalResidueAndUniformizer433
   letI : Algebra.IsIntegral W A := inferInstance
   have Jle (M : Ideal A) (Mmax : M.IsMaximal) : J ≤ M := by
     letI : M.IsMaximal := Mmax
-    have comapMax := Ideal.isMaximal_comap_of_isIntegral_of_isMaximal (R := W) M
+    have comapMax := Ideal.isMaximal_under_of_isIntegral_of_isMaximal (R := W) M
     have hp : (p : W) ∈ M.comap (algebraMap W A) := by
       rw [IsLocalRing.eq_maximalIdeal comapMax, (WittVector.irreducible (k := k) p).maximalIdeal_eq]
       exact Ideal.mem_span_singleton_self _

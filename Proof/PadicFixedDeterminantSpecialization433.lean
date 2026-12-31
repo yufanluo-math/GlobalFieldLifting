@@ -1,4 +1,5 @@
 module
+public import Mathlib
 
 public import Mathlib.RingTheory.MvPowerSeries.Evaluation
 public import Mathlib.RingTheory.Ideal.Quotient.Basic

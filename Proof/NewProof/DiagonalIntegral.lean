@@ -1,4 +1,5 @@
 module
+public import Mathlib.Topology.Algebra.Group.Subgroup
 
 public import NewProof.DiagonalModel
 public import NewProof.DiagonalGenerators

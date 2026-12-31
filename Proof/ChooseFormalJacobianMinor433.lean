@@ -63,11 +63,11 @@ theorem exists_selectedJacobianMinor_not_mem_of_generic_row_rank
     (F : J → MvPowerSeries σ k) (P : Ideal (MvPowerSeries σ k)) [P.IsPrime]
     (full : LinearIndependent (FractionRing (MvPowerSeries σ k ⧸ P))
       (fun j i => algebraMap (MvPowerSeries σ k ⧸ P)
-        (FractionRing (MvPowerSeries σ k ⧸ P)) (Ideal.Quotient.mk P (pderiv k i (F j))))) :
+        (FractionRing (MvPowerSeries σ k ⧸ P)) (Ideal.Quotient.mk P (pderiv (R := k) i (F j))))) :
     ∃ columns : J ↪ σ, selectedJacobianMinor columns F ∉ P := by
   let A := MvPowerSeries σ k ⧸ P
   let q := (algebraMap A (FractionRing A)).comp (Ideal.Quotient.mk P)
-  let M : Matrix J σ (FractionRing A) := Matrix.of fun j i => q (pderiv k i (F j))
+  let M : Matrix J σ (FractionRing A) := Matrix.of fun j i => q (pderiv (R := k) i (F j))
   obtain ⟨columns, hminor⟩ := exists_full_row_minor M full
   refine ⟨columns, fun h => hminor ?_⟩
   have hh : q (selectedJacobianMinor columns F) = 0 := by

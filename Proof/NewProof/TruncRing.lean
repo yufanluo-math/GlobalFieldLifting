@@ -1,4 +1,5 @@
 module
+public import Mathlib
 
 public import NewProof.GradedQuotient
 public import Mathlib.RingTheory.MvPolynomial.Ideal

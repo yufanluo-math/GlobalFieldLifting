@@ -120,7 +120,7 @@ theorem regular_sequence_after_adjoining_formal_variable {R : Type*}
 column for an equation pulled back from the original variables. -/
 theorem pderiv_extra_variable_eq_zero {R σ : Type*} [CommRing R]
     (f : MvPowerSeries σ R) :
-    MvPowerSeries.pderiv R none ((MvPowerSeries.optionEquivLeft σ R).symm (PowerSeries.C f)) = 0 := by
+    MvPowerSeries.pderiv (R := R) none ((MvPowerSeries.optionEquivLeft σ R).symm (PowerSeries.C f)) = 0 := by
   ext d
   rw [MvPowerSeries.coeff_pderiv, map_zero]
   let g := (MvPowerSeries.optionEquivLeft σ R).symm (PowerSeries.C f)
@@ -137,13 +137,13 @@ theorem pderiv_extra_variable_eq_zero {R σ : Type*} [CommRing R]
 Jacobian are obtained by applying the same constant inclusion as the equations. -/
 theorem pderiv_original_variable_after_adjoining {R σ : Type*} [CommRing R]
     (f : MvPowerSeries σ R) (i : σ) :
-    MvPowerSeries.pderiv R (some i) ((MvPowerSeries.optionEquivLeft σ R).symm (PowerSeries.C f)) =
-      (MvPowerSeries.optionEquivLeft σ R).symm (PowerSeries.C (MvPowerSeries.pderiv R i f)) := by
+    MvPowerSeries.pderiv (R := R) (some i) ((MvPowerSeries.optionEquivLeft σ R).symm (PowerSeries.C f)) =
+      (MvPowerSeries.optionEquivLeft σ R).symm (PowerSeries.C (MvPowerSeries.pderiv (R := R) i f)) := by
   classical
   let E := MvPowerSeries.optionEquivLeft σ R
   let g := E.symm (PowerSeries.C f)
   apply E.injective
-  change E (MvPowerSeries.pderiv R (some i) g) = E (E.symm (PowerSeries.C (MvPowerSeries.pderiv R i f)))
+  change E (MvPowerSeries.pderiv (R := R) (some i) g) = E (E.symm (PowerSeries.C (MvPowerSeries.pderiv (R := R) i f)))
   rw [E.apply_symm_apply]
   ext n d
   rw [MvPowerSeries.coeff_coeff_optionEquivLeft, MvPowerSeries.coeff_pderiv]

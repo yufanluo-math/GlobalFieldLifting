@@ -39,7 +39,7 @@ theorem fderiv_integral_formal_evaluation_eq_jacobian
     (f : MvPowerSeries σ R) (a : σ → R) (ha : ∀ j, ‖a j‖ < 1)
     (x : σ → K) :
     fderiv K (fieldFormalEvaluation (MvPowerSeries.map i f)) (fun j => i (a j)) x =
-      ∑ j : σ, i (eval₂ (RingHom.id R) a (pderiv R j f)) * x j := by
+      ∑ j : σ, i (eval₂ (RingHom.id R) a (pderiv (R := R) j f)) * x j := by
   let aK : σ → K := fun j => i (a j)
   let F := fieldFormalEvaluation (MvPowerSeries.map i f)
   let haEval := hasEval_of_integral_norm_lt_one a ha

@@ -21,7 +21,7 @@ def formalJacobianMatrixAtPrime433 {k σ : Type} [Field k] {r : ℕ}
     (F : Fin r → MvPowerSeries σ k) (P : Ideal (MvPowerSeries σ k)) [P.IsPrime] :
     Matrix (Fin r) σ (FractionRing (MvPowerSeries σ k ⧸ P)) :=
   Matrix.of fun j i => algebraMap (MvPowerSeries σ k ⧸ P)
-    (FractionRing (MvPowerSeries σ k ⧸ P)) (Ideal.Quotient.mk P (pderiv k i (F j)))
+    (FractionRing (MvPowerSeries σ k ⧸ P)) (Ideal.Quotient.mk P (pderiv (R := k) i (F j)))
 
 /-- The implication used from Hauser–Woblistin, Proposition 2.5, restricted
 to its formal case and to the generic point of a prime ideal. The explicit

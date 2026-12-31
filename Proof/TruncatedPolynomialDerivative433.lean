@@ -36,7 +36,7 @@ def reduceSquare : Ring R →+* Square R := Ideal.Quotient.factor (cube_le_squar
 
 @[simp] theorem reduceSquare_mk (f : Polynomial R) : reduceSquare R (mk R f) = mkSquare R f := rfl
 
-private theorem derivative_mem_square (f : Polynomial R) (hf : f ∈ cubeIdeal R) :
+theorem derivative_mem_square (f : Polynomial R) (hf : f ∈ cubeIdeal R) :
     derivative f ∈ squareIdeal R := by
   obtain ⟨g, rfl⟩ := Ideal.mem_span_singleton.mp hf
   have h₂ : (Polynomial.X : Polynomial R) ^ 2 ∈ squareIdeal R :=

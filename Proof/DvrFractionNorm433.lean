@@ -50,7 +50,7 @@ local instance : IsUltrametricDist Kᵥ := dvrFraction_isUltrametric433 R K
 
 local notation "O" => ultrametricIntegralRing433 Kᵥ
 
-private theorem norm_le_one_iff_dvrValuation433 (x : Kᵥ) :
+theorem norm_le_one_iff_dvrValuation433 (x : Kᵥ) :
     ‖x‖ ≤ 1 ↔ (P).valuation Kᵥ x ≤ 1 :=
   Valued.toNormedField.norm_le_one_iff (Γ₀ := ℤᵐ⁰)
 

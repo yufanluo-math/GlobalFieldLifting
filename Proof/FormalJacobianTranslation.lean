@@ -18,7 +18,7 @@ variable {σ S : Type*} [CommRing S]
 
 /-- Use the native formal derivative shared by the analytic-chart proof. -/
 abbrev formalPartialDerivative (i : σ) (f : MvPowerSeries σ S) : MvPowerSeries σ S :=
-  MvPowerSeries.pderiv S i f
+  MvPowerSeries.pderiv (R := S) i f
 
 theorem coeff_formalPartialDerivative (i : σ) (f : MvPowerSeries σ S) (d : σ →₀ ℕ) :
     coeff d (formalPartialDerivative i f) =

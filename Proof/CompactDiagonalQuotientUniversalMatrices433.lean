@@ -1,4 +1,5 @@
 module
+public import Mathlib.Topology.Algebra.Group.Subgroup
 
 public import CompactMatrixReadingsRealizeTheOriginalGroupSimultaneously433
 public import Mathlib.Topology.Algebra.Ring.Ideal

@@ -67,7 +67,7 @@ theorem normalizedAbv_eq_zpow {x : v.adicCompletion K} (hx : x ≠ 0) :
     rintro (_ | a) hy
     · exact absurd rfl hy
     · rfl
-  rw [normalizedAbv_eq_toNNReal, WithZeroMulInt.toNNReal_neg_apply _ hx', key]
+  rw [normalizedAbv_eq_toNNReal, WithZeroMulInt.toNNReal_neg_apply _ hx']
   simp
 
 theorem normalizedAbv_of_irreducible {ϖ : v.adicCompletionIntegers K} (hϖ : Irreducible ϖ) :

@@ -1,4 +1,5 @@
 module
+public import Mathlib.Topology.Algebra.Group.Subgroup
 
 public import TheWholeOriginalFramedGroupIsStationaryWhenItsGeneratorMatricesAreStationary433
 public import Mathlib.GroupTheory.QuotientGroup.Basic

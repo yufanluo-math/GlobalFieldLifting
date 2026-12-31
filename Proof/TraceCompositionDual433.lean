@@ -20,15 +20,15 @@ variable {F k V : Type*} [Field F] [Field k] [Algebra F k]
   [FiniteDimensional F k] [Algebra.IsSeparable F k]
   [AddCommGroup V] [Module k V] [Module F V] [IsScalarTower F k V]
 
-private abbrev traceScalarDual433 (F k : Type*) [Field F] [Field k] [Algebra F k]
+abbrev traceScalarDual433 (F k : Type*) [Field F] [Field k] [Algebra F k]
     [FiniteDimensional F k] [Algebra.IsSeparable F k] :=
   (Algebra.traceForm F k).toDual (traceForm_nondegenerate F k)
 
-private def traceLiftValue433 (f : V →ₗ[F] F) (x : V) : k :=
+def traceLiftValue433 (f : V →ₗ[F] F) (x : V) : k :=
   (traceScalarDual433 F k).symm
     (f.comp ((LinearMap.toSpanSingleton k V x).restrictScalars F))
 
-private theorem traceLiftValue_mul433 (f : V →ₗ[F] F) (x : V) (a : k) :
+theorem traceLiftValue_mul433 (f : V →ₗ[F] F) (x : V) (a : k) :
     Algebra.trace F k (traceLiftValue433 f x * a) = f (a • x) := by
   change (traceScalarDual433 F k)
     ((traceScalarDual433 F k).symm
@@ -36,7 +36,7 @@ private theorem traceLiftValue_mul433 (f : V →ₗ[F] F) (x : V) (a : k) :
   rw [LinearEquiv.apply_symm_apply]
   rfl
 
-private def traceFunctionalLift433 (f : V →ₗ[F] F) : V →ₗ[k] k where
+def traceFunctionalLift433 (f : V →ₗ[F] F) : V →ₗ[k] k where
   toFun := traceLiftValue433 f
   map_add' x y := by
     apply (traceScalarDual433 F k).injective

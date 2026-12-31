@@ -21,7 +21,7 @@ variable {k A L : Type*} [CommRing k] [CommRing A] [CommRing L]
   [Algebra k A] [Algebra k L] [Algebra A L] [IsScalarTower k A L]
 
 /-- The dual-number map determined by a derivation into an algebra. -/
-private def derivationDualHom433 (D : Derivation k A L) : A →ₐ[k] TrivSqZeroExt L L where
+def derivationDualHom433 (D : Derivation k A L) : A →ₐ[k] TrivSqZeroExt L L where
   toFun a := ⟨algebraMap A L a, D a⟩
   map_zero' := TrivSqZeroExt.ext (map_zero _) (map_zero D)
   map_one' := TrivSqZeroExt.ext (map_one _) D.map_one_eq_zero
@@ -39,7 +39,7 @@ private def derivationDualHom433 (D : Derivation k A L) : A →ₐ[k] TrivSqZero
 omit [IsScalarTower k A L] in
 /-- The second component of a dual-number map with the prescribed first
 component is a derivation into the scalar algebra. -/
-private def derivationOfDualHom433 (f : A →ₐ[k] TrivSqZeroExt L L)
+def derivationOfDualHom433 (f : A →ₐ[k] TrivSqZeroExt L L)
     (hfst : ∀ a, (f a).fst = algebraMap A L a) : Derivation k A L where
   toLinearMap := ((TrivSqZeroExt.sndHom L L).restrictScalars k).comp f.toLinearMap
   map_one_eq_zero' := by
@@ -59,7 +59,7 @@ variable {k A L : Type*} [CommRing k] [CommRing A] [CommRing L] [Algebra k A]
   [Algebra k L] [Algebra A L] [IsScalarTower k A L]
 variable (I : Ideal A) [Algebra (A ⧸ I) L] [IsScalarTower A (A ⧸ I) L]
 
-private def quotientDualHom433 (D : Derivation k A L) (hD : ∀ a ∈ I, D a = 0) :
+def quotientDualHom433 (D : Derivation k A L) (hD : ∀ a ∈ I, D a = 0) :
     (A ⧸ I) →ₐ[k] TrivSqZeroExt L L :=
   Ideal.Quotient.liftₐ I (derivationDualHom433 D) fun a ha => by
     apply TrivSqZeroExt.ext
@@ -69,7 +69,7 @@ private def quotientDualHom433 (D : Derivation k A L) (hD : ∀ a ∈ I, D a = 0
       rw [Ideal.Quotient.eq_zero_iff_mem.mpr ha, map_zero]
     · exact hD a ha
 
-private theorem quotientDualHom433_mk (D : Derivation k A L) (hD : ∀ a ∈ I, D a = 0)
+theorem quotientDualHom433_mk (D : Derivation k A L) (hD : ∀ a ∈ I, D a = 0)
     (a : A) : quotientDualHom433 I D hD (Ideal.Quotient.mk I a) = derivationDualHom433 D a :=
   rfl
 
@@ -95,14 +95,14 @@ section FractionField
 variable {k A L : Type*} [CommRing k] [CommRing A] [Field L]
   [Algebra k A] [Algebra k L] [Algebra A L] [IsScalarTower k A L] [IsFractionRing A L]
 
-private theorem derivationDualHom433_isUnit (D : Derivation k A L) (s : nonZeroDivisors A) :
+theorem derivationDualHom433_isUnit (D : Derivation k A L) (s : nonZeroDivisors A) :
     IsUnit (derivationDualHom433 D s) :=
   TrivSqZeroExt.isUnit_iff_isUnit_fst.mpr (IsLocalization.map_units L s)
 
-private def fractionDualHom433 (D : Derivation k A L) : L →ₐ[k] TrivSqZeroExt L L :=
+def fractionDualHom433 (D : Derivation k A L) : L →ₐ[k] TrivSqZeroExt L L :=
   IsLocalization.liftAlgHom (derivationDualHom433_isUnit D)
 
-private theorem fractionDualHom433_algebraMap (D : Derivation k A L) (a : A) :
+theorem fractionDualHom433_algebraMap (D : Derivation k A L) (a : A) :
     fractionDualHom433 D (algebraMap A L a) = derivationDualHom433 D a := by
   rw [fractionDualHom433, IsLocalization.liftAlgHom_apply, IsLocalization.lift_eq]
   rfl

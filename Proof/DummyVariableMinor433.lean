@@ -26,9 +26,9 @@ a formal variable introduced only for that criterion. -/
 theorem original_jacobian_minor_of_dummy_variable_minor
     (I : Ideal (MvPowerSeries σ R)) (F : J → MvPowerSeries σ R)
     (c : J ↪ Option σ)
-    (h : (Matrix.of fun i j => MvPowerSeries.pderiv R (c j)
+    (h : (Matrix.of fun i j => MvPowerSeries.pderiv (R := R) (c j)
       (unchangedFormalEquation433 (F i))).det ∉ I.map unchangedFormalEquation433) :
-    ∃ d : J ↪ σ, (Matrix.of fun i j => MvPowerSeries.pderiv R (d j) (F i)).det ∉ I := by
+    ∃ d : J ↪ σ, (Matrix.of fun i j => MvPowerSeries.pderiv (R := R) (d j) (F i)).det ∉ I := by
   classical
   have hsome (j : J) : ∃ i : σ, c j = some i := by
     cases hc : c j with
@@ -39,7 +39,7 @@ theorem original_jacobian_minor_of_dummy_variable_minor
       rw [Matrix.det_eq_zero_of_column_eq_zero j]
       · exact Ideal.zero_mem _
       · intro i
-        change MvPowerSeries.pderiv R (c j) (unchangedFormalEquation433 (F i)) = 0
+        change MvPowerSeries.pderiv (R := R) (c j) (unchangedFormalEquation433 (F i)) = 0
         rw [hc]
         exact pderiv_extra_variable_eq_zero (F i)
   choose d hd using hsome
@@ -49,13 +49,13 @@ theorem original_jacobian_minor_of_dummy_variable_minor
     rw [hd j, hd j', hj]
   refine ⟨⟨d, hinj⟩, fun hm => h ?_⟩
   let M : Matrix J J (MvPowerSeries σ R) := Matrix.of fun i j =>
-    MvPowerSeries.pderiv R (d j) (F i)
-  have hmat : (Matrix.of fun i j => MvPowerSeries.pderiv R (c j)
+    MvPowerSeries.pderiv (R := R) (d j) (F i)
+  have hmat : (Matrix.of fun i j => MvPowerSeries.pderiv (R := R) (c j)
         (unchangedFormalEquation433 (F i))) = M.map unchangedFormalEquation433 := by
     apply Matrix.ext
     intro i j
-    change MvPowerSeries.pderiv R (c j) (unchangedFormalEquation433 (F i)) =
-      unchangedFormalEquation433 (MvPowerSeries.pderiv R (d j) (F i))
+    change MvPowerSeries.pderiv (R := R) (c j) (unchangedFormalEquation433 (F i)) =
+      unchangedFormalEquation433 (MvPowerSeries.pderiv (R := R) (d j) (F i))
     rw [hd j]
     exact pderiv_original_variable_after_adjoining (F i) (d j)
   rw [hmat]

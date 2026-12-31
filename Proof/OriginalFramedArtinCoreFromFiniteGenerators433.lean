@@ -1,4 +1,5 @@
 module
+public import Mathlib.Topology.Algebra.Group.Subgroup
 
 public import OriginalUnrestrictedFramedArtinFromFiniteGenerators433
 public import FramedArtinCoreOfDeterminantQuotient433

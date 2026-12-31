@@ -243,7 +243,6 @@ theorem localSymbol_apply (hv : v.IsReal) (x : v.Completionˣ) :
       if extensionEmbeddingOfIsReal hv x < 0 then completionConj hv else 1 := by
   simp only [localSymbol, dif_pos hv, MonoidHom.comp_apply, realSignHom_apply, Units.coe_map,
     RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe]
-  exact if_congr Iff.rfl rfl rfl
 
 theorem localSymbol_of_not_isReal (hv : ¬ v.IsReal) : localSymbol v w = 1 := by
   rw [localSymbol, dif_neg hv]

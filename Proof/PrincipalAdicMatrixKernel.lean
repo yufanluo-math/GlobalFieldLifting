@@ -88,7 +88,7 @@ theorem principalMatrixShift_det_one_add (ht : t ≤ m) (X : Matrix ι ι B) :
 
 variable (ht : t ≤ m)
 
-private def principalMatrixExpElement (X : Matrix ι ι B) : GL ι C where
+def principalMatrixExpElement (X : Matrix ι ι B) : GL ι C where
   val := 1 + D X
   inv := 1 - D X
   val_inv := by

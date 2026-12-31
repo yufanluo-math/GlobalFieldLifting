@@ -1,4 +1,5 @@
 module
+public import Mathlib.Data.Fintype.BigOperators
 
 public import Mathlib.Algebra.Module.CharacterModule
 public import Mathlib.LinearAlgebra.Quotient.Basic

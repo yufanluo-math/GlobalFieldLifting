@@ -1,4 +1,5 @@
 module
+public import Mathlib.Topology.Algebra.Group.Subgroup
 
 public import CompactActualRootDetection
 public import Mathlib.NumberTheory.LocalField.Basic

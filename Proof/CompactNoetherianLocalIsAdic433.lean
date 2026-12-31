@@ -1,4 +1,5 @@
 module
+public import Mathlib
 
 public import Mathlib.RingTheory.AdicCompletion.Noetherian
 public import Mathlib.RingTheory.AdicCompletion.Topology

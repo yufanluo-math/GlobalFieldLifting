@@ -32,7 +32,7 @@ theorem hasEval_of_norm_lt_one [Finite σ] (a : σ → S) (ha : ∀ i, ‖a i‖
 variable [IsLinearTopology S S] [IsLinearTopology Sᵐᵒᵖ S]
 
 omit [NormOneClass S] in
-private theorem hasEval_translate_variables (a : σ → S) (ha : HasEval a) :
+theorem hasEval_translate_variables (a : σ → S) (ha : HasEval a) :
     HasEval (fun i => (X i : MvPowerSeries σ S) + C (a i)) :=
   MvPowerSeries.HasEval.X.add (ha.map MvPowerSeries.WithPiTopology.continuous_C)
 

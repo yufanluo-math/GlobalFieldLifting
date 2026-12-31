@@ -51,7 +51,7 @@ lemma hasSubst_pair {τ : Type*} {a b : MvPowerSeries τ R} (ha : constantCoeff 
     (hb : constantCoeff b = 0) : HasSubst ![a, b] :=
   hasSubst_of_constantCoeff_zero fun i => by fin_cases i <;> simpa
 
-private noncomputable def invStep (g : MvPowerSeries Unit R) : MvPowerSeries Unit R :=
+noncomputable def invStep (g : MvPowerSeries Unit R) : MvPowerSeries Unit R :=
   -X () - subst ![X (), g - C (constantCoeff g)] (higher F)
 
 private lemma constantCoeff_sub_C (g : MvPowerSeries Unit R) :
@@ -84,7 +84,7 @@ private lemma invStep_contract (f g : MvPowerSeries Unit R) (n : ℕ)
         rw [h0]
         simpa using h
 
-private lemma existsUnique_invStep : ∃! g, invStep F g = g :=
+lemma existsUnique_invStep : ∃! g, invStep F g = g :=
   existsUnique_fixedPoint _ (invStep_contract F)
 
 noncomputable def inv : PowerSeries R :=

@@ -1,4 +1,5 @@
 module
+public import Mathlib
 
 public import AdicPrimeNorm
 public import Mathlib.Analysis.Normed.Unbundled.SpectralNorm

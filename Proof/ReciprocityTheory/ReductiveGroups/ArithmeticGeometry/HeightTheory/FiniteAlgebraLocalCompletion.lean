@@ -32,7 +32,7 @@ theorem map_maximalIdeal_le_maximal {R : Type*} [CommRing R] [IsLocalRing R] (S 
     [Algebra R S] [Module.Finite R S] (n : Ideal S) (hn : n.IsMaximal) :
     (maximalIdeal R).map (algebraMap R S) ≤ n := by
   rw [Ideal.map_le_iff_le_comap]
-  have : (n.comap (algebraMap R S)).IsMaximal := Ideal.isMaximal_comap_of_isIntegral_of_isMaximal n
+  have : (n.comap (algebraMap R S)).IsMaximal := Ideal.isMaximal_under_of_isIntegral_of_isMaximal n
   exact (IsLocalRing.eq_maximalIdeal this).ge
 
 theorem finite_maximal_ideals_of_finite {R : Type*} [CommRing R] [IsLocalRing R] (S : Type*) [CommRing S]

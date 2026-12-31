@@ -1,4 +1,5 @@
 module
+public import Mathlib
 
 public import Mathlib.Topology.Algebra.Group.Basic
 public import Mathlib.Algebra.Group.Subgroup.Finite

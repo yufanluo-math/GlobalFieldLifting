@@ -32,7 +32,7 @@ theorem exists_analytic_chart_at_integral_formal_zero
     (ha : ∀ j, ‖a j‖ < 1) (hEval : HasEval a)
     (hzero : ∀ j, eval₂ (RingHom.id R) a (f j) = 0)
     (hminor : eval₂ (RingHom.id R) a
-      (Matrix.of fun j k => pderiv R (Sum.inl k : c ⊕ u) (f j)).det ≠ 0) :
+      (Matrix.of fun j k => pderiv (R := R) (Sum.inl k : c ⊕ u) (f j)).det ≠ 0) :
     let aK : (c ⊕ u) → K := fun j => i (a j)
     let F (z : (c ⊕ u) → K) (j : c) := fieldFormalEvaluation (MvPowerSeries.map i (f j)) z
     let free (z : (c ⊕ u) → K) (j : u) := z (Sum.inr j)
@@ -69,11 +69,11 @@ theorem exists_analytic_chart_at_integral_formal_zero
     change fieldFormalEvaluation (MvPowerSeries.map i (f j)) (fun j => i (a j)) = 0
     rw [← fieldFormalEvaluation_agrees_with_integral_eval i hi.continuous a hEval, hzero, map_zero]
   let e := (eval₂Hom (φ := RingHom.id R) continuous_id hEval)
-  let J : Matrix c c K := Matrix.of fun j k => i (e (pderiv R (Sum.inl k : c ⊕ u) (f j)))
+  let J : Matrix c c K := Matrix.of fun j k => i (e (pderiv (R := R) (Sum.inl k : c ⊕ u) (f j)))
   have hj : J.det ≠ 0 := by
     let φ := i.comp e
     let M : Matrix c c (MvPowerSeries (c ⊕ u) R) :=
-      Matrix.of fun j k => pderiv R (Sum.inl k : c ⊕ u) (f j)
+      Matrix.of fun j k => pderiv (R := R) (Sum.inl k : c ⊕ u) (f j)
     have hJM : J = φ.mapMatrix M := rfl
     rw [hJM, ← RingHom.map_det]
     change i (e M.det) ≠ 0

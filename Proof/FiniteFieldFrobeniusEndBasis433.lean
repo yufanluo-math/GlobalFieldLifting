@@ -1,4 +1,5 @@
 module
+public import Mathlib
 
 public import Mathlib.FieldTheory.Finite.Basic
 public import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix

@@ -25,13 +25,13 @@ local notation "sl" R:max => LinearMap.ker (Matrix.traceLinearMap I R R)
 
 abbrev TraceZeroCoordinate433 (a : I) := {ij : I × I // ij ≠ (a, a)}
 
-private def traceZeroCoordinateDiagonalSum433 (a : I) (v : TraceZeroCoordinate433 a → k) : k :=
+def traceZeroCoordinateDiagonalSum433 (a : I) (v : TraceZeroCoordinate433 a → k) : k :=
   ∑ i : I, if h : i = a then 0 else v ⟨(i, i), fun e => h (congrArg Prod.fst e)⟩
 
-private def traceZeroCoordinateFill433 (a : I) (v : TraceZeroCoordinate433 a → k) : Mat k :=
+def traceZeroCoordinateFill433 (a : I) (v : TraceZeroCoordinate433 a → k) : Mat k :=
   fun i j => if h : (i, j) = (a, a) then -traceZeroCoordinateDiagonalSum433 a v else v ⟨(i, j), h⟩
 
-private theorem traceZeroCoordinateFill_trace433 (a : I) (v : TraceZeroCoordinate433 a → k) :
+theorem traceZeroCoordinateFill_trace433 (a : I) (v : TraceZeroCoordinate433 a → k) :
     (traceZeroCoordinateFill433 a v).trace = 0 := by
   have h (i : I) : traceZeroCoordinateFill433 a v i i =
       (if i = a then -traceZeroCoordinateDiagonalSum433 a v else 0) +
@@ -48,7 +48,7 @@ private theorem traceZeroCoordinateFill_trace433 (a : I) (v : TraceZeroCoordinat
     traceZeroCoordinateDiagonalSum433 a v = 0
   simp
 
-private theorem traceZeroCoordinate_traceEntry433 (a : I) (X : sl k) :
+theorem traceZeroCoordinate_traceEntry433 (a : I) (X : sl k) :
     -traceZeroCoordinateDiagonalSum433 a (fun ij => (X : Mat k) ij.val.1 ij.val.2) = (X : Mat k) a a := by
   have he (i : I) : (X : Mat k) i i =
       (if i = a then (X : Mat k) a a else 0) + (if i = a then 0 else (X : Mat k) i i) := by

@@ -89,7 +89,8 @@ theorem eq_zero_of_nsmul_eq_zero {n : ℕ} (hn : n ≠ 0) {x : ℤ̂} (h : n •
   exact Nat.dvd_of_mul_dvd_mul_left N.pos h3
 
 instance : IsAddTorsionFree ℤ̂ where
-  nsmul_right_injective n hn x y h := by
+  eq_of_nsmul_eq_nsmul_of_addCommute := by
+    intro n hn x y _ h
     rw [← sub_eq_zero]
     apply eq_zero_of_nsmul_eq_zero hn
     simp only at h

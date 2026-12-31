@@ -1,4 +1,5 @@
 module
+public import Mathlib.Topology.Algebra.Group.Subgroup
 
 public import Mathlib.RingTheory.LocalRing.Quotient
 public import NewProof.LocalTame

@@ -1,4 +1,5 @@
 module
+public import Mathlib.Topology.Algebra.Group.Subgroup
 
 public import GroundTheory.ProfiniteCohomology.ProcyclicDefs
 public import Mathlib.Topology.Algebra.ClopenNhdofOne
