@@ -18,7 +18,7 @@ jobs:
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           export PATH="$HOME/.elan/bin:$PATH"
-          lake exe cache get Mathlib/RingTheory/Valuation/RamificationGroup.lean Mathlib/Tactic/LinearCombination.lean Mathlib/FieldTheory/IsAlgClosed/Basic.lean
+          lake exe cache get Mathlib.RingTheory.Valuation.RamificationGroup Mathlib.Tactic.LinearCombination Mathlib.FieldTheory.IsAlgClosed.Basic Mathlib.Algebra.CharP.Lemmas
       - name: Check equal-characteristic lemmas
         run: |
           shopt -s nullglob
