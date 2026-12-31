@@ -35,10 +35,10 @@ theorem Chebotarev.read (cheb : Chebotarev X) {Z : Type*} {f : G → Z}
     (h : IsLocallyConstant f) (g : G) (avoid : Finset P) :
     ∃ r : B, X.prime r ∉ avoid ∧ f (X.φ r) = f g := by
   let W := {x : G | f (g*x) = f g}
-  have ho : IsOpen W :=
-    (h.comp_continuous (continuous_const.mul continuous_id : Continuous (fun x => g*x))).isOpen_fiber _
+  have ho : IsClopen W :=
+    (h.comp_continuous (continuous_const.mul continuous_id : Continuous (fun x => g*x))).isClopen_fiber _
   have h1 : (1 : G) ∈ W := by change f (g*1) = _; rw [mul_one]
-  obtain ⟨U,hU⟩ := ProfiniteGrp.exist_openNormalSubgroup_sub_open_nhds_of_one ho h1
+  obtain ⟨U,hU⟩ := IsTopologicalGroup.exist_openNormalSubgroup_sub_clopen_nhds_of_one ho h1
   let N := (U : Subgroup G)
   let : N.Normal := U.isNormal'
   let : Finite (G ⧸ N) := Subgroup.quotient_finite_of_isOpen _ U.toOpenSubgroup.isOpen

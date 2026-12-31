@@ -20,7 +20,7 @@ open Matrix
 
 variable {R : Type*} [CommRing R] (I : Ideal R) [IsAdicComplete I R]
 
-private theorem exists_adicEntry (a : ∀ n : ℕ, R ⧸ I ^ n)
+theorem exists_adicEntry (a : ∀ n : ℕ, R ⧸ I ^ n)
     (ha : ∀ {m n} (hmn : m ≤ n), Ideal.Quotient.factorPow I hmn (a n) = a m) :
     ∃ x : R, ∀ n, Ideal.Quotient.mk (I ^ n) x = a n := by
   choose f hf using fun n => Ideal.Quotient.mk_surjective (I := I ^ n) (a n)
@@ -38,7 +38,7 @@ private theorem exists_adicEntry (a : ∀ n : ℕ, R ⧸ I ^ n)
       exact (Ideal.Quotient.eq.mpr (by simpa only [smul_eq_mul, Ideal.mul_top] using h)).symm
     _ = a n := hf n
 
-private theorem adicEntry_ext (x y : R)
+theorem adicEntry_ext (x y : R)
     (h : ∀ n, Ideal.Quotient.mk (I ^ n) x = Ideal.Quotient.mk (I ^ n) y) : x = y := by
   apply (IsHausdorff.eq_iff_smodEq (I := I)).mpr
   exact fun n => SModEq.sub_mem.mpr
@@ -50,7 +50,7 @@ variable {α G : Type*} [Fintype α] [DecidableEq α] [Group G]
     GeneralLinearGroup.map (Ideal.Quotient.factorPow I h) (ρ n g) = ρ m g)
 
 include hρ in
-private theorem exists_adicMatrix (g : G) :
+theorem exists_adicMatrix (g : G) :
     ∃ A : Matrix α α R, ∀ m, (Ideal.Quotient.mk (I ^ m)).mapMatrix A = (ρ m g).val := by
   have h (i j : α) : ∃ x : R, ∀ m, Ideal.Quotient.mk (I ^ m) x = (ρ m g).val i j :=
     exists_adicEntry I (fun m => (ρ m g).val i j) (fun {m _} hmn =>
@@ -58,17 +58,17 @@ private theorem exists_adicMatrix (g : G) :
   choose A hA using h
   exact ⟨A, fun m => Matrix.ext fun i j => hA i j m⟩
 
-private def adicMatrix (g : G) : Matrix α α R := (exists_adicMatrix I ρ hρ g).choose
+def adicMatrix (g : G) : Matrix α α R := (exists_adicMatrix I ρ hρ g).choose
 
-private theorem reduce_adicMatrix (g : G) (m : ℕ) :
+theorem reduce_adicMatrix (g : G) (m : ℕ) :
     (Ideal.Quotient.mk (I ^ m)).mapMatrix (adicMatrix I ρ hρ g) = (ρ m g).val :=
   (exists_adicMatrix I ρ hρ g).choose_spec m
 
-private theorem adicMatrix_ext (A B : Matrix α α R)
+theorem adicMatrix_ext (A B : Matrix α α R)
     (h : ∀ m, (Ideal.Quotient.mk (I ^ m)).mapMatrix A = (Ideal.Quotient.mk (I ^ m)).mapMatrix B) :
     A = B := Matrix.ext fun i j => adicEntry_ext I _ _ (fun m => congrArg (fun C => C i j) (h m))
 
-private def adicMatrixHom : G →* Matrix α α R where
+def adicMatrixHom : G →* Matrix α α R where
   toFun := adicMatrix I ρ hρ
   map_one' := adicMatrix_ext I _ _ fun m => by rw [reduce_adicMatrix, map_one, map_one]; rfl
   map_mul' g h := adicMatrix_ext I _ _ fun m => by
